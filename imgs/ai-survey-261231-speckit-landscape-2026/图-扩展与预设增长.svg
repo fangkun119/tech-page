@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576"
+     fill="var(--ink)" role="img" aria-labelledby="fig5Title fig5Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig5Title">扩展与预设增长：社区目录组件增长柱状图</title>
+  <desc id="fig5Desc">分组柱状图展示 2026-06 至 2026-12 五个时点社区扩展与社区预设的数量增长。蓝色柱为社区扩展，数值依次为 124、144、162、176、186；青色柱为社区预设，数值依次为 23、29、34、40、42。Y 轴范围 0 到 200，底部三行图注给出 2026 年 12 月底 Stars 与集成选项规模，以及半年内两类组件 50% 与 83% 的增幅。</desc>
+  <style>
+    :root {
+      --ink:      #1D1D1F;
+      --ink-2:    #6E6E73;
+      --ink-3:    #8E8E93;
+      --line:     #D2D2D7;
+      --line-2:   #E8E8ED;
+      --surface:  #FFFFFF;
+      --surface-2:#F5F5F7;
+      --blue:     #0071E3;
+      --green:    #34C759;
+      --orange:   #FF9500;
+      --red:      #FF3B30;
+      --purple:   #AF52DE;
+      --teal:     #30B0C7;
+      --accent:   var(--blue);
+      --on-color: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:      #F5F5F7;
+        --ink-2:    #A1A1A6;
+        --ink-3:    #8E8E93;
+        --line:     #3A3A3C;
+        --line-2:   #2C2C2E;
+        --surface:  #1C1C1E;
+        --surface-2:#2C2C2E;
+        --blue:     #0A84FF;
+        --green:    #30D158;
+        --orange:   #FF9F0A;
+        --red:      #FF453A;
+        --purple:   #BF5AF2;
+        --teal:     #40C8E0;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+
+  <!-- 外框面板 -->
+  <rect x="11" y="11" width="1002" height="554" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+
+  <!-- 标题 -->
+  <text x="31" y="46" font-size="22" font-weight="600">社区目录组件增长 (个)</text>
+
+  <!-- 图例 -->
+  <rect x="600" y="28" width="14" height="14" rx="3" fill="var(--blue)"/>
+  <text x="622" y="42" font-size="15" fill="var(--ink-2)">社区扩展 (Extensions)</text>
+  <rect x="805" y="28" width="14" height="14" rx="3" fill="var(--teal)"/>
+  <text x="827" y="42" font-size="15" fill="var(--ink-2)">社区预设 (Presets)</text>
+
+  <!-- 水平网格线 -->
+  <g stroke-width="1">
+  </g>
+  <line x1="96" y1="410" x2="980" y2="410" stroke="var(--line)" stroke-width="1.5"/>
+
+  <!-- Y 轴标签 -->
+  <g font-size="15" fill="var(--ink-2)" text-anchor="end" class="num">
+    <text x="84" y="109">200</text>
+    <text x="84" y="185.5">150</text>
+    <text x="84" y="262">100</text>
+    <text x="84" y="338.5">50</text>
+    <text x="84" y="415">0</text>
+  </g>
+
+  <!-- 柱：社区扩展（蓝） 与 社区预设（青） -->
+  <g>
+    <rect x="133" y="220.3" width="42" height="189.7" rx="3" fill="var(--blue)"/>
+    <rect x="185" y="374.8" width="42" height="35.2" rx="3" fill="var(--teal)"/>
+
+    <rect x="313" y="189.7" width="42" height="220.3" rx="3" fill="var(--blue)"/>
+    <rect x="365" y="365.6" width="42" height="44.4" rx="3" fill="var(--teal)"/>
+
+    <rect x="493" y="162.1" width="42" height="247.9" rx="3" fill="var(--blue)"/>
+    <rect x="545" y="358" width="42" height="52" rx="3" fill="var(--teal)"/>
+
+    <rect x="673" y="140.7" width="42" height="269.3" rx="3" fill="var(--blue)"/>
+    <rect x="725" y="348.8" width="42" height="61.2" rx="3" fill="var(--teal)"/>
+
+    <rect x="853" y="125.4" width="42" height="284.6" rx="3" fill="var(--blue)"/>
+    <rect x="905" y="345.7" width="42" height="64.3" rx="3" fill="var(--teal)"/>
+  </g>
+
+  <!-- 柱顶数值 -->
+  <g font-size="18" font-weight="600" fill="var(--ink)" text-anchor="middle" class="num">
+    <text x="154" y="212.3">124</text>
+    <text x="206" y="366.8">23</text>
+    <text x="334" y="181.7">144</text>
+    <text x="386" y="357.6">29</text>
+    <text x="514" y="154.1">162</text>
+    <text x="566" y="350">34</text>
+    <text x="694" y="132.7">176</text>
+    <text x="746" y="340.8">40</text>
+    <text x="874" y="117.4">186</text>
+    <text x="926" y="337.7">42</text>
+  </g>
+
+  <!-- X 轴月份标签 -->
+  <g font-size="15" fill="var(--ink-2)" text-anchor="middle" class="num">
+    <text x="180" y="438">2026-06</text>
+    <text x="360" y="438">2026-07</text>
+    <text x="540" y="438">2026-08</text>
+    <text x="720" y="438">2026-09</text>
+    <text x="900" y="438">2026-12</text>
+  </g>
+
+  <!-- 图注 -->
+  <text x="31" y="478" font-size="16" fill="var(--ink-2)">截至 2026 年 12 月底，Spec Kit 仓库 Stars 达 15.65 万，支持 43 项集成选项；</text>
+  <text x="31" y="506" font-size="16" fill="var(--ink-2)">自 6 月架构成型后，社区扩展与预设规模半年内分别增长 50% 与 83%，</text>
+  <text x="31" y="534" font-size="16" fill="var(--ink-2)">生态重心已从核心脚手架转向治理与集成组件。</text>
+</svg>

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="461" viewBox="0 0 1024 461"
+     fill="var(--ink)" role="img" aria-labelledby="fig12Title fig12Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig12Title">四周行动清单：从跑通到固化治理的四步节奏</title>
+  <desc id="fig12Desc">四张卡片横向排开，用蓝色箭头串联。第 1 周用 1 小时跑通五步流程；第 2 周在中型老仓试点并加上短宪法；第 3 周产出 2–3 个真实增量并引入门禁与 converge；第 4 周复盘账单，确认 ROI 为正后再固化治理。每张卡左上角有蓝色强调条，标题左侧为圆形序号徽标，卡片间以蓝色实线箭头表示推进顺序。底部一行小字说明第 4 周复盘与是否固化以第 3 周耗时、返工率与 Token 成本为依据。</desc>
+  <style>
+    :root {
+      --ink:      #1D1D1F;
+      --ink-2:    #6E6E73;
+      --ink-3:    #8E8E93;
+      --line:     #D2D2D7;
+      --line-2:   #E8E8ED;
+      --surface:  #FFFFFF;
+      --surface-2:#F5F5F7;
+      --blue:     #0071E3;
+      --green:    #34C759;
+      --orange:   #FF9500;
+      --red:      #FF3B30;
+      --purple:   #AF52DE;
+      --teal:     #30B0C7;
+      --accent:   var(--blue);
+      --on-color: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:      #F5F5F7;
+        --ink-2:    #A1A1A6;
+        --ink-3:    #8E8E93;
+        --line:     #3A3A3C;
+        --line-2:   #2C2C2E;
+        --surface:  #1C1C1E;
+        --surface-2:#2C2C2E;
+        --blue:     #0A84FF;
+        --green:    #30D158;
+        --orange:   #FF9F0A;
+        --red:      #FF453A;
+        --purple:   #BF5AF2;
+        --teal:     #40C8E0;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--blue)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 内容区外框：四边各留 11px ===== -->
+  <rect x="11" y="11" width="1002" height="439" rx="12"
+        fill="none" stroke="var(--line)" stroke-width="1.5"/>
+
+  <g transform="translate(0,-90)">
+  <!-- ===== 卡 1：第 1 周 ===== -->
+  <g>
+    <rect x="11" y="138" width="216" height="300" rx="12"
+          fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="29" y="156" width="6" height="40" rx="3" fill="var(--blue)"/>
+    <circle cx="55" cy="182" r="17" fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="55" y="189" text-anchor="middle" font-size="20" font-weight="600"
+          fill="var(--ink)" class="num">1</text>
+    <text x="83" y="189" font-size="22" font-weight="600" fill="var(--ink)">第 1 周</text>
+    <line x1="29" y1="208" x2="209" y2="208" stroke="var(--line-2)" stroke-width="1"/>
+    <text x="29" y="250" font-size="18" font-weight="400" fill="var(--ink)">1 小时跑通</text>
+    <text x="29" y="286" font-size="18" font-weight="400" fill="var(--ink)">五步流程</text>
+  </g>
+
+  <!-- ===== 箭头 1 → 2 ===== -->
+  <path d="M 227 288 H 272" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+
+  <!-- ===== 卡 2：第 2 周 ===== -->
+  <g>
+    <rect x="273" y="138" width="216" height="300" rx="12"
+          fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="291" y="156" width="6" height="40" rx="3" fill="var(--blue)"/>
+    <circle cx="317" cy="182" r="17" fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="317" y="189" text-anchor="middle" font-size="20" font-weight="600"
+          fill="var(--ink)" class="num">2</text>
+    <text x="345" y="189" font-size="22" font-weight="600" fill="var(--ink)">第 2 周</text>
+    <line x1="291" y1="208" x2="471" y2="208" stroke="var(--line-2)" stroke-width="1"/>
+    <text x="291" y="250" font-size="18" font-weight="400" fill="var(--ink)">中型老仓试点</text>
+    <text x="291" y="286" font-size="18" font-weight="400" fill="var(--ink)">+ 短宪法</text>
+  </g>
+
+  <!-- ===== 箭头 2 → 3 ===== -->
+  <path d="M 489 288 H 534" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+
+  <!-- ===== 卡 3：第 3 周 ===== -->
+  <g>
+    <rect x="535" y="138" width="216" height="300" rx="12"
+          fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="553" y="156" width="6" height="40" rx="3" fill="var(--blue)"/>
+    <circle cx="579" cy="182" r="17" fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="579" y="189" text-anchor="middle" font-size="20" font-weight="600"
+          fill="var(--ink)" class="num">3</text>
+    <text x="607" y="189" font-size="22" font-weight="600" fill="var(--ink)">第 3 周</text>
+    <line x1="553" y1="208" x2="733" y2="208" stroke="var(--line-2)" stroke-width="1"/>
+    <text x="553" y="250" font-size="18" font-weight="400" fill="var(--ink)">2–3 个真实增量</text>
+    <text x="553" y="286" font-size="18" font-weight="400" fill="var(--ink)">+ 门禁与</text>
+    <text x="553" y="322" font-size="18" font-weight="400" fill="var(--ink)">converge</text>
+  </g>
+
+  <!-- ===== 箭头 3 → 4 ===== -->
+  <path d="M 751 288 H 796" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+
+  <!-- ===== 卡 4：第 4 周 ===== -->
+  <g>
+    <rect x="797" y="138" width="216" height="300" rx="12"
+          fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="815" y="156" width="6" height="40" rx="3" fill="var(--blue)"/>
+    <circle cx="841" cy="182" r="17" fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="841" y="189" text-anchor="middle" font-size="20" font-weight="600"
+          fill="var(--ink)" class="num">4</text>
+    <text x="869" y="189" font-size="22" font-weight="600" fill="var(--ink)">第 4 周</text>
+    <line x1="815" y1="208" x2="995" y2="208" stroke="var(--line-2)" stroke-width="1"/>
+    <text x="815" y="250" font-size="18" font-weight="400" fill="var(--ink)">复盘账单，</text>
+    <text x="815" y="286" font-size="18" font-weight="400" fill="var(--ink)">ROI 为正</text>
+    <text x="815" y="322" font-size="18" font-weight="400" fill="var(--ink)">再固化治理</text>
+  </g>
+
+  <!-- ===== 底部说明 ===== -->
+  <text x="31" y="500" font-size="15" font-weight="400" fill="var(--ink-2)">第 4 周复盘与是否固化，以第 3 周耗时、返工率与 Token 成本为依据</text>
+  </g>
+</svg>

@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="680" viewBox="0 0 1024 680"
+     fill="var(--ink)" role="img" aria-labelledby="fig04Title fig04Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig04Title">实证数据：裸跑 Flow-Forward 的三大硬伤与用户故事去向</title>
+  <desc id="fig04Desc">顶部标题指出裸跑 Flow-Forward 的三大硬伤：冻结不改、上下文中毒与严重碎片化。上排三张等宽指标卡各带顶部彩条与彩色圆点标签：蓝卡「Spec 仅提交1次即冻结」大数字 81.5%，注 266个活跃SDD仓库统计（SpecMine 2026）；红卡「喂历史Spec导致AI翻车」大数字 35 / 100，注 原终版对案例的失败数（SpecPath 2026.08）；橙卡「无声明的隐性需求覆盖」大数字 20 次，注 17个目录内未标替代关系（Spec Kit #620）。分隔线之下为水平条形图「单仓 Flow-Forward 目录内用户故事实际去向拆解」，右侧徽标注明总计 70 条用户故事（来自 17 个 feature 目录）：实际有效独立故事 45条 (64.3%) 蓝条；与旧目录完全重复 14条 (20.0%) 橙条；被后续目录重写 10条 (14.3%) 红条；最终被废弃 1条 (1.4%) 灰条。横轴刻度 0 到 50，轴标签为用户故事数量（条数）。</desc>
+  <style>
+    svg { display: block; width: 100%; height: auto; }
+    :root {
+      color-scheme: light dark;
+
+      /* Neutral surfaces and lines */
+      --bg: #F8F9FA;
+      --surface: #FFFFFF;
+      --surface-2: #F1F3F4;
+      --surface-3: #E8EAED;
+      --line: #DADCE0;
+      --line-2: #E8EAED;
+      --divider: #E8EAED;
+      --track: #E8EAED;
+      --axis: #80868B;
+
+      /* Text */
+      --ink: #202124;
+      --ink-2: #5F6368;
+      --ink-3: #80868B;
+      --on-color: #FFFFFF;
+
+      /* Semantic solids (strokes / dots / bars / arrows / icons only) */
+      --blue: #1A73E8;
+      --green: #188038;
+      --orange: #E37400;
+      --orange-graphic: #8A5300;
+      --red: #D93025;
+      --purple: #8430CE;
+      --teal: #007B83;
+      --neutral: #80868B;
+
+      /* Tonal containers + paired on-container text */
+      --blue-container: #E8F0FE;
+      --blue-on-container: #185ABC;
+      --green-container: #E6F4EA;
+      --green-on-container: #137333;
+      --orange-container: #FEF7E0;
+      --orange-on-container: #8A5300;
+      --red-container: #FCE8E6;
+      --red-on-container: #A50E0E;
+      --purple-container: #F3E8FD;
+      --purple-on-container: #681DA8;
+      --teal-container: #E4F7FB;
+      --teal-on-container: #006064;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #202124;
+        --surface: #292A2D;
+        --surface-2: #35363A;
+        --surface-3: #35363A;
+        --line: #444746;
+        --line-2: #35363A;
+        --divider: #444746;
+        --track: #35363A;
+        --axis: #9AA0A6;
+
+        --ink: #E8EAED;
+        --ink-2: #9AA0A6;
+        --ink-3: #80868B;
+        --on-color: #202124;
+
+        --blue: #8AB4F8;
+        --green: #81C995;
+        --orange: #FCAD70;
+        --orange-graphic: #FDD663;
+        --red: #F28B82;
+        --purple: #D7AEFB;
+        --teal: #78D9EC;
+        --neutral: #9AA0A6;
+
+        --blue-container: #1E3A5F;
+        --blue-on-container: #A8C7FA;
+        --green-container: #0E2C20;
+        --green-on-container: #A8DAB5;
+        --orange-container: #3E2C00;
+        --orange-on-container: #FDD663;
+        --red-container: #3C1F1E;
+        --red-on-container: #F6AEA9;
+        --purple-container: #2D1B3D;
+        --purple-on-container: #E9D4FF;
+        --teal-container: #0C2E33;
+        --teal-on-container: #A8E8F5;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <clipPath id="fig04-clip-1"><rect x="24" y="80" width="304" height="216" rx="16"/></clipPath>
+    <clipPath id="fig04-clip-2"><rect x="360" y="80" width="304" height="216" rx="16"/></clipPath>
+    <clipPath id="fig04-clip-3"><rect x="696" y="80" width="304" height="216" rx="16"/></clipPath>
+  </defs>
+
+  <!-- ===== 图内标题（22/600 ink） ===== -->
+  <text x="24" y="50" font-size="22" font-weight="600" fill="var(--ink)">实证数据揭示“裸跑 Flow-Forward”的三大硬伤：冻结不改、上下文中毒与严重碎片化</text>
+
+  <!-- ===== 指标卡 1（蓝）：Spec 仅提交1次即冻结 ===== -->
+  <rect x="24" y="80" width="304" height="216" rx="16"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+  <rect x="24" y="80" width="304" height="6" fill="var(--blue)" clip-path="url(#fig04-clip-1)"/>
+  <circle cx="53" cy="122" r="5" fill="var(--blue)"/>
+  <text x="68" y="128" font-size="18" font-weight="600" fill="var(--ink)">Spec 仅提交1次即冻结</text>
+  <text x="48" y="184" class="num" font-size="28" font-weight="600" fill="var(--ink)">81.5%</text>
+  <text x="48" y="240" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">266个活跃SDD仓库统计</text>
+  <text x="48" y="268" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">(SpecMine 2026)</text>
+
+  <!-- ===== 指标卡 2（红）：喂历史Spec导致AI翻车 ===== -->
+  <rect x="360" y="80" width="304" height="216" rx="16"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+  <rect x="360" y="80" width="304" height="6" fill="var(--red)" clip-path="url(#fig04-clip-2)"/>
+  <circle cx="389" cy="122" r="5" fill="var(--red)"/>
+  <text x="404" y="128" font-size="18" font-weight="600" fill="var(--ink)">喂历史Spec导致AI翻车</text>
+  <text x="384" y="184" class="num" font-size="28" font-weight="600" fill="var(--ink)">35 / 100</text>
+  <text x="384" y="240" font-size="16" font-weight="400" fill="var(--ink-2)">原终版对案例的失败数</text>
+  <text x="384" y="268" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">(SpecPath 2026.08)</text>
+
+  <!-- ===== 指标卡 3（橙）：无声明的隐性需求覆盖 ===== -->
+  <rect x="696" y="80" width="304" height="216" rx="16"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+  <rect x="696" y="80" width="304" height="6" fill="var(--orange-graphic)" clip-path="url(#fig04-clip-3)"/>
+  <circle cx="725" cy="122" r="5" fill="var(--orange-graphic)"/>
+  <text x="740" y="128" font-size="18" font-weight="600" fill="var(--ink)">无声明的隐性需求覆盖</text>
+  <text x="720" y="184" class="num" font-size="28" font-weight="600" fill="var(--ink)">20 次</text>
+  <text x="720" y="240" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">17个目录内未标替代关系</text>
+  <text x="720" y="268" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">(Spec Kit #620)</text>
+
+  <!-- ===== 区块分隔线 ===== -->
+  <line x1="24" y1="328" x2="1000" y2="328" stroke="var(--line-2)" stroke-width="1"/>
+
+  <!-- ===== 条形图区标题 + 右侧徽标 ===== -->
+  <text x="24" y="372" font-size="22" font-weight="600" fill="var(--ink)">单仓 Flow-Forward 目录内用户故事实际去向拆解</text>
+  <rect x="608" y="350" width="392" height="32" rx="16" fill="var(--surface-2)"/>
+  <text x="804" y="372" text-anchor="middle" class="num" font-size="16" font-weight="400"
+        fill="var(--ink-2)">总计 70 条用户故事（来自 17 个 feature 目录）</text>
+
+  <!-- ===== 坐标轴基线与刻度短线（0–50，unit=13.6px；轴线刻度用 axis token，1px；竖向网格线移除以避免压字） ===== -->
+  <line x1="200" y1="404" x2="200" y2="600" stroke="var(--axis)" stroke-width="1"/>
+  <line x1="200" y1="600" x2="880" y2="600" stroke="var(--axis)" stroke-width="1"/>
+  <line x1="336" y1="600" x2="336" y2="604" stroke="var(--axis)" stroke-width="1"/>
+  <line x1="472" y1="600" x2="472" y2="604" stroke="var(--axis)" stroke-width="1"/>
+  <line x1="608" y1="600" x2="608" y2="604" stroke="var(--axis)" stroke-width="1"/>
+  <line x1="744" y1="600" x2="744" y2="604" stroke="var(--axis)" stroke-width="1"/>
+  <line x1="880" y1="600" x2="880" y2="604" stroke="var(--axis)" stroke-width="1"/>
+
+  <!-- ===== 水平条形 4 条（轨道用 track token，满量程 0–50；高14 rx7，蓝色 / 信息橙 / 红 / 中性 neutral token） ===== -->
+  <rect x="200" y="408" width="680" height="14" rx="7" fill="var(--track)"/>
+  <rect x="200" y="464" width="680" height="14" rx="7" fill="var(--track)"/>
+  <rect x="200" y="520" width="680" height="14" rx="7" fill="var(--track)"/>
+  <rect x="200" y="576" width="680" height="14" rx="7" fill="var(--track)"/>
+  <rect x="200" y="408" width="612" height="14" rx="7" fill="var(--blue)"/>
+  <rect x="200" y="464" width="190" height="14" rx="7" fill="var(--orange-graphic)"/>
+  <rect x="200" y="520" width="136" height="14" rx="7" fill="var(--red)"/>
+  <rect x="200" y="576" width="14" height="14" rx="7" fill="var(--neutral)"/>
+
+  <!-- ===== 类别标签（18/400 ink，右对齐于轨道左侧 -14） ===== -->
+  <text x="186" y="421" text-anchor="end" font-size="18" font-weight="400" fill="var(--ink)">实际有效独立故事</text>
+  <text x="186" y="477" text-anchor="end" font-size="18" font-weight="400" fill="var(--ink)">与旧目录完全重复</text>
+  <text x="186" y="533" text-anchor="end" font-size="18" font-weight="400" fill="var(--ink)">被后续目录重写</text>
+  <text x="186" y="589" text-anchor="end" font-size="18" font-weight="400" fill="var(--ink)">最终被废弃</text>
+
+  <!-- ===== 数值标签（18/600 ink .num，统一固定列右对齐 x=976） ===== -->
+  <text x="976" y="421" text-anchor="end" class="num" font-size="18" font-weight="600" fill="var(--ink)">45条 (64.3%)</text>
+  <text x="976" y="477" text-anchor="end" class="num" font-size="18" font-weight="600" fill="var(--ink)">14条 (20.0%)</text>
+  <text x="976" y="533" text-anchor="end" class="num" font-size="18" font-weight="600" fill="var(--ink)">10条 (14.3%)</text>
+  <text x="976" y="589" text-anchor="end" class="num" font-size="18" font-weight="600" fill="var(--ink)">1条 (1.4%)</text>
+
+  <!-- ===== 轴刻度（16/400 ink-2 .num，基线=轴+24） ===== -->
+  <text x="200" y="624" text-anchor="middle" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">0</text>
+  <text x="336" y="624" text-anchor="middle" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">10</text>
+  <text x="472" y="624" text-anchor="middle" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">20</text>
+  <text x="608" y="624" text-anchor="middle" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">30</text>
+  <text x="744" y="624" text-anchor="middle" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">40</text>
+  <text x="880" y="624" text-anchor="middle" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">50</text>
+
+  <!-- ===== 轴标签 ===== -->
+  <text x="540" y="648" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink-2)">用户故事数量（条数）</text>
+</svg>

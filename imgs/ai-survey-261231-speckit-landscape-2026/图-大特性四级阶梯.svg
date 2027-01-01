@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576"
+     fill="var(--ink)" role="img" aria-labelledby="fig6Title fig6Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig6Title">大特性从分段限流到规格拆规格的四级阶梯</title>
+  <desc id="fig6Desc">顶部蓝色 Entry 入口条「大特性 / 上下文将满」下方是四张从左下到右上的阶梯卡：L1 分段限流（零配置，所有 Agent 通用，日常首选）、L2 子代理委派（每个 [P] 并行任务交给子代理）、L3 分段+子代理组合（按阶段限定范围 + 子代理并行）、L4 Spec-of-Specs（单个 Phase 塞不下才用规格拆规格）。相邻卡片之间用蓝色水平箭头连接，上方说明行给出触发条件：仍超窗口时 L1 进 L2，单 Phase 塞不下时 L3 进 L4。</desc>
+  <style>
+    :root {
+      --ink:      #1D1D1F;   /* 主文字 */
+      --ink-2:    #6E6E73;   /* 次级文字、说明 */
+      --ink-3:    #8E8E93;   /* 仅非文字装饰或 ≥24px/≥600 的强调文字（见 9.2）；不作 ≤18/400 正文色 */
+      --line:     #D2D2D7;   /* 描边、分隔线 */
+      --line-2:   #E8E8ED;   /* 更浅的分隔线 */
+      --surface:  #FFFFFF;   /* 卡片底色 */
+      --surface-2:#F5F5F7;   /* 次级填充、条形底 */
+      --blue:     #0071E3;
+      --green:    #34C759;
+      --orange:   #FF9500;
+      --red:      #FF3B30;
+      --purple:   #AF52DE;
+      --teal:     #30B0C7;
+      --accent:   var(--blue);
+      --on-color: #FFFFFF;   /* 仅 Entry 蓝底白字（18/600）使用；深浅两套均为白，故不覆盖 */
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:      #F5F5F7;
+        --ink-2:    #A1A1A6;
+        --ink-3:    #8E8E93;
+        --line:     #3A3A3C;
+        --line-2:   #2C2C2E;
+        --surface:  #1C1C1E;
+        --surface-2:#2C2C2E;
+        --blue:     #0A84FF;
+        --green:    #30D158;
+        --orange:   #FF9F0A;
+        --red:      #FF453A;
+        --purple:   #BF5AF2;
+        --teal:     #40C8E0;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--blue)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 外框（锁定四边 11px 边距） ===== -->
+  <rect x="11" y="11" width="1002" height="554" rx="12"
+        fill="none" stroke="var(--line)" stroke-width="1.5"/>
+
+  <!-- ===== Entry 主入口条（全图唯一实底白字：blue 底 + on-color 18/600） ===== -->
+  <rect x="11" y="11" width="1002" height="56" rx="12"
+        fill="var(--blue)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="512" y="45" text-anchor="middle" font-size="18" font-weight="600"
+        fill="var(--on-color)">大特性 / 上下文将满</text>
+
+  <!-- ===== 触发条件说明行（15/400 ink-2） ===== -->
+  <text x="31" y="94" font-size="15" font-weight="400"
+        fill="var(--ink-2)">触发条件：仍超窗口（L1 → L2）；单 Phase 塞不下（L3 → L4）</text>
+
+  <!-- ===== 阶梯卡 L1（x=11 y=380 240x160） ===== -->
+  <g>
+    <rect x="11" y="380" width="240" height="160" rx="12"
+          fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="29" y="398" width="6" height="40" rx="3" fill="var(--blue)"/>
+    <circle cx="55" cy="418" r="17"
+            fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="55" y="425" text-anchor="middle" font-size="20" font-weight="600"
+          fill="var(--ink)">1</text>
+    <text x="29" y="464" font-size="22" font-weight="600" fill="var(--ink)">L1 分段限流</text>
+    <line x1="29" y1="478" x2="233" y2="478" stroke="var(--line-2)" stroke-width="1"/>
+    <text x="29" y="502" font-size="18" font-weight="400" fill="var(--ink)">零配置，所有 Agent</text>
+    <text x="29" y="528" font-size="18" font-weight="400" fill="var(--ink)">通用，日常首选</text>
+  </g>
+
+  <!-- ===== 阶梯卡 L2（x=265 y=290 240x160） ===== -->
+  <g>
+    <rect x="265" y="290" width="240" height="160" rx="12"
+          fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="283" y="308" width="6" height="40" rx="3" fill="var(--blue)"/>
+    <circle cx="309" cy="328" r="17"
+            fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="309" y="335" text-anchor="middle" font-size="20" font-weight="600"
+          fill="var(--ink)">2</text>
+    <text x="283" y="374" font-size="22" font-weight="600" fill="var(--ink)">L2 子代理委派</text>
+    <line x1="283" y1="388" x2="487" y2="388" stroke="var(--line-2)" stroke-width="1"/>
+    <text x="283" y="412" font-size="18" font-weight="400" fill="var(--ink)">每个 [P] 并行任务</text>
+    <text x="283" y="438" font-size="18" font-weight="400" fill="var(--ink)">交给子代理</text>
+  </g>
+
+  <!-- ===== 阶梯卡 L3（x=519 y=200 240x160） ===== -->
+  <g>
+    <rect x="519" y="200" width="240" height="160" rx="12"
+          fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="537" y="218" width="6" height="40" rx="3" fill="var(--blue)"/>
+    <circle cx="563" cy="238" r="17"
+            fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="563" y="245" text-anchor="middle" font-size="20" font-weight="600"
+          fill="var(--ink)">3</text>
+    <text x="537" y="284" font-size="22" font-weight="600" fill="var(--ink)">L3 分段+子代理组合</text>
+    <line x1="537" y1="298" x2="741" y2="298" stroke="var(--line-2)" stroke-width="1"/>
+    <text x="537" y="322" font-size="18" font-weight="400" fill="var(--ink)">按阶段限定范围</text>
+    <text x="537" y="348" font-size="18" font-weight="400" fill="var(--ink)">+ 子代理并行</text>
+  </g>
+
+  <!-- ===== 阶梯卡 L4（x=773 y=110 240x160） ===== -->
+  <g>
+    <rect x="773" y="110" width="240" height="160" rx="12"
+          fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="791" y="128" width="6" height="40" rx="3" fill="var(--blue)"/>
+    <circle cx="817" cy="148" r="17"
+            fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="817" y="155" text-anchor="middle" font-size="20" font-weight="600"
+          fill="var(--ink)">4</text>
+    <text x="791" y="194" font-size="22" font-weight="600" fill="var(--ink)">L4 Spec-of-Specs</text>
+    <line x1="791" y1="208" x2="995" y2="208" stroke="var(--line-2)" stroke-width="1"/>
+    <text x="791" y="232" font-size="18" font-weight="400" fill="var(--ink)">单个 Phase 塞不下</text>
+    <text x="791" y="258" font-size="18" font-weight="400" fill="var(--ink)">才用规格拆规格</text>
+  </g>
+
+  <!-- ===== 阶梯连接箭头（蓝色实线，水平，取相邻两卡纵向重叠区中点） ===== -->
+  <path d="M 251 415 H 264" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 505 325 H 518" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 759 235 H 772" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+</svg>

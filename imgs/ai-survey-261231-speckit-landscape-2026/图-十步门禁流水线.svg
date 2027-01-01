@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="436" viewBox="0 0 1024 436"
+     fill="var(--ink)" role="img" aria-labelledby="fig9Title fig9Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig9Title">十步门禁流水线：从建宪到验收的十个环节与 Converge 回流</title>
+  <desc id="fig9Desc">双行十节点流程：上排依次为 0 建宪、1 需求、2 澄清需求歧义、3 拟定技术方案、4 复核需求质量，下排依次为 5 任务、6 跨文档对账、7 实施、8 Converge、9 验收。节点以蓝色描边表示主流程；2 澄清需求歧义、4 复核需求质量、6 跨文档对账用橙色描边表示人工门禁，8 Converge 用青色描边，9 验收用绿色描边。每个节点分两行：上行为该步动作，下行为对应命令或工具（0 建宪 /speckit-constitution、1 需求 /speckit-specify、2 澄清需求歧义 /speckit-clarify、3 拟定技术方案 /speckit-plan、4 复核需求质量 /speckit-checklist、5 任务 /speckit-tasks、6 跨文档对账 /speckit-analyze、7 实施 /speckit-implement、8 Converge /speckit-converge、9 验收 Git PR + CI/CD）。节点间由蓝色横平竖直箭头串联，环节 4 经折线向下接入环节 5；底部一条青色虚线从 8 Converge 回流至 7 实施，标注“有追加任务”。另有三条淡红色虚线表示门禁未通过的失败回退：2 澄清需求歧义回退至 1 需求（标注“仍有歧义 → 回 1 / 重跑 2”），4 复核需求质量回退至 2 澄清需求歧义（标注“清单未过 → 回 1/2 修规格”），6 跨文档对账回退至 5 任务（标注“对账未过 → 按归属回 1/2/3/5 改”）；前两条位于上排节点上方，第三条位于下排节点下方。</desc>
+  <style>
+    :root {
+      --ink:      #1D1D1F;
+      --ink-2:    #6E6E73;
+      --ink-3:    #8E8E93;
+      --line:     #D2D2D7;
+      --line-2:   #E8E8ED;
+      --surface:  #FFFFFF;
+      --surface-2:#F5F5F7;
+      --blue:     #0071E3;
+      --green:    #34C759;
+      --orange:   #FF9500;
+      --red:      #FF3B30;
+      --purple:   #AF52DE;
+      --teal:     #30B0C7;
+      --fail-line:#E57373;
+      --accent:   var(--blue);
+      --on-color: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:      #F5F5F7;
+        --ink-2:    #A1A1A6;
+        --ink-3:    #8E8E93;
+        --line:     #3A3A3C;
+        --line-2:   #2C2C2E;
+        --surface:  #1C1C1E;
+        --surface-2:#2C2C2E;
+        --blue:     #0A84FF;
+        --green:    #30D158;
+        --orange:   #FF9F0A;
+        --red:      #FF453A;
+        --purple:   #BF5AF2;
+        --teal:     #40C8E0;
+        --fail-line:#FF8A80;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--ink-3)"/>
+    </marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--blue)"/>
+    </marker>
+    <marker id="ar-t" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--teal)"/>
+    </marker>
+    <marker id="ar-fail" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--fail-line)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 内容外框（四边距画布 11px） ===== -->
+  <rect x="11" y="11" width="1002" height="414" rx="12"
+        fill="none" stroke="var(--line)" stroke-width="1.5"/>
+
+  <!-- ===== 上排 ProcessNode：0–4（y=96，中心 124） ===== -->
+  <rect x="27" y="96" width="176" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="115" y="119" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">0 建宪</text>
+  <text x="115" y="141" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">/speckit-constitution</text>
+
+  <rect x="223" y="96" width="176" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="311" y="119" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">1 需求</text>
+  <text x="311" y="141" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">/speckit-specify</text>
+
+  <rect x="419" y="96" width="176" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--orange)" stroke-width="1.5"/>
+  <text x="507" y="119" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">2 澄清需求歧义</text>
+  <text x="507" y="141" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">/speckit-clarify</text>
+
+  <rect x="615" y="96" width="176" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="703" y="119" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">3 拟定技术方案</text>
+  <text x="703" y="141" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">/speckit-plan</text>
+
+  <rect x="811" y="96" width="176" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--orange)" stroke-width="1.5"/>
+  <text x="899" y="119" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">4 复核需求质量</text>
+  <text x="899" y="141" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">/speckit-checklist</text>
+
+  <!-- ===== 下排 ProcessNode：5–9（y=276，中心 304） ===== -->
+  <rect x="27" y="276" width="176" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="115" y="299" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">5 任务</text>
+  <text x="115" y="321" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">/speckit-tasks</text>
+
+  <rect x="223" y="276" width="176" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--orange)" stroke-width="1.5"/>
+  <text x="311" y="299" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">6 跨文档对账</text>
+  <text x="311" y="321" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">/speckit-analyze</text>
+
+  <rect x="419" y="276" width="176" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="507" y="299" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">7 实施</text>
+  <text x="507" y="321" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">/speckit-implement</text>
+
+  <rect x="615" y="276" width="176" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="703" y="299" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">8 Converge</text>
+  <text x="703" y="321" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">/speckit-converge</text>
+
+  <rect x="811" y="276" width="176" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="899" y="299" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">9 验收</text>
+  <text x="899" y="321" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">Git PR + CI/CD</text>
+
+  <!-- ===== 主流程箭头（上排水平） ===== -->
+  <path d="M 203 124 H 222" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 399 124 H 418" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 595 124 H 614" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 791 124 H 810" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+
+  <!-- ===== 换行连接：4 底部 → 5 顶部（y=250 水平通道） ===== -->
+  <path d="M 899 152 V 250 H 115 V 275" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+
+  <!-- ===== 主流程箭头（下排水平） ===== -->
+  <path d="M 203 304 H 222" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 399 304 H 418" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 595 304 H 614" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 791 304 H 810" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+
+  <!-- ===== 回流虚线：8 Converge → 7 实施 ===== -->
+  <path d="M 703 332 V 410 H 507 V 333" fill="none" stroke="var(--teal)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"
+        marker-end="url(#ar-t)"/>
+  <text x="605" y="398" text-anchor="middle" font-size="16" font-weight="400"
+        fill="var(--ink-2)">有追加任务</text>
+
+  <!-- ===== 失败回退虚线（淡红）：2 → 1、4 → 2、6 → 5（按归属再回源头） ===== -->
+  <path d="M 520 96 V 44 H 310 V 95" fill="none" stroke="var(--fail-line)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"
+        marker-end="url(#ar-fail)"/>
+  <text x="415" y="36" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">仍有歧义 → 回 1 / 重跑 2</text>
+
+  <path d="M 900 96 V 70 H 560 V 95" fill="none" stroke="var(--fail-line)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"
+        marker-end="url(#ar-fail)"/>
+  <text x="730" y="62" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">清单未过 → 回 1/2 修规格</text>
+
+  <path d="M 380 332 V 368 H 50 V 333" fill="none" stroke="var(--fail-line)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"
+        marker-end="url(#ar-fail)"/>
+  <text x="215" y="357" text-anchor="middle" font-size="15" font-weight="400"
+        fill="var(--ink-2)">对账未过 → 按归属回 1/2/3/5 改</text>
+</svg>

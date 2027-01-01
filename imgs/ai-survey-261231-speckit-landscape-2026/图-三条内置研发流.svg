@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576"
+     fill="var(--ink)" role="img" aria-labelledby="fig1Title fig1Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig1Title">Spec Kit 的内置研发流：SDD 核心闭环、Bug 流程与立项评估流</title>
+  <desc id="fig1Desc">顶部蓝色 Entry 主入口条写「Spec Kit 内置研发流」，下方纵向排列三条圆角流程带。第一条「SDD 核心闭环」含六个蓝色描边流程节点：constitution、specify、plan、tasks、implement、converge，节点间用蓝色箭头依次连接，下方细注注明方括号三步为可选质量门禁 clarify、checklist、analyze。第二条「Bug 流程」含三个蓝色描边节点 bug-assess、bug-fix、bug-test，蓝色箭头依次连接，下方细注说明过程文件落盘路径。第三条「立项评估流」含五个蓝色描边节点 intake、research、define、shape、decide，蓝色箭头依次连接。流程带与节点均为浅灰填充、灰线或蓝线描边，文字均为深色 ink 系列。</desc>
+  <style>
+    :root {
+      --ink:      #1D1D1F;
+      --ink-2:    #6E6E73;
+      --ink-3:    #8E8E93;
+      --line:     #D2D2D7;
+      --line-2:   #E8E8ED;
+      --surface:  #FFFFFF;
+      --surface-2:#F5F5F7;
+      --blue:     #0071E3;
+      --green:    #34C759;
+      --orange:   #FF9500;
+      --red:      #FF3B30;
+      --purple:   #AF52DE;
+      --teal:     #30B0C7;
+      --accent:   var(--blue);
+      --on-color: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:      #F5F5F7;
+        --ink-2:    #A1A1A6;
+        --ink-3:    #8E8E93;
+        --line:     #3A3A3C;
+        --line-2:   #2C2C2E;
+        --surface:  #1C1C1E;
+        --surface-2:#2C2C2E;
+        --blue:     #0A84FF;
+        --green:    #30D158;
+        --orange:   #FF9F0A;
+        --red:      #FF453A;
+        --purple:   #BF5AF2;
+        --teal:     #40C8E0;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--ink-3)"/>
+    </marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--blue)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== Entry 主入口条（全图唯一实底白字：blue 底 + on-color 18/600） ===== -->
+  <rect x="11" y="11" width="1002" height="56" rx="12"
+        fill="var(--blue)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="512" y="45" text-anchor="middle" font-size="18" font-weight="600"
+        fill="var(--on-color)">Spec Kit 内置研发流</text>
+
+  <!-- ===== 流程带 1：SDD 核心闭环（y=79..237） ===== -->
+  <rect x="11" y="79" width="1002" height="158" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="31" y="117" text-anchor="start" font-size="22" font-weight="600"
+        fill="var(--ink)">SDD 核心闭环</text>
+  <line x1="29" y1="131" x2="995" y2="131" stroke="var(--line-2)" stroke-width="1"/>
+
+  <rect x="35" y="147" width="144" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="107" y="181" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">constitution</text>
+
+  <rect x="197" y="147" width="144" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="269" y="181" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">specify</text>
+
+  <rect x="359" y="147" width="144" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="431" y="181" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">plan</text>
+
+  <rect x="521" y="147" width="144" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="593" y="181" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">tasks</text>
+
+  <rect x="683" y="147" width="144" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="755" y="181" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">implement</text>
+
+  <rect x="845" y="147" width="144" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="917" y="181" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">converge</text>
+
+  <path d="M 179 175 H 196" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 341 175 H 358" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 503 175 H 520" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 665 175 H 682" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 827 175 H 844" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+
+  <text x="35" y="223" text-anchor="start" font-size="15" font-weight="400"
+        fill="var(--ink-2)">方括号三步为可选质量门禁：clarify / checklist / analyze</text>
+
+  <!-- ===== 流程带 2：Bug 流程（y=247..405） ===== -->
+  <rect x="11" y="247" width="1002" height="158" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="31" y="285" text-anchor="start" font-size="22" font-weight="600"
+        fill="var(--ink)">Bug 流程</text>
+  <line x1="29" y1="299" x2="995" y2="299" stroke="var(--line-2)" stroke-width="1"/>
+
+  <rect x="35" y="315" width="150" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="110" y="349" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">bug-assess</text>
+
+  <rect x="209" y="315" width="150" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="284" y="349" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">bug-fix</text>
+
+  <rect x="383" y="315" width="150" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="458" y="349" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">bug-test</text>
+
+  <path d="M 185 343 H 208" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 359 343 H 382" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+
+  <text x="35" y="391" text-anchor="start" font-size="15" font-weight="400"
+        fill="var(--ink-2)">过程文件落盘 .specify/bugs/&lt;slug&gt;/</text>
+
+  <!-- ===== 流程带 3：立项评估流（y=415..565） ===== -->
+  <rect x="11" y="415" width="1002" height="150" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="31" y="453" text-anchor="start" font-size="22" font-weight="600"
+        fill="var(--ink)">立项评估流</text>
+  <line x1="29" y1="467" x2="995" y2="467" stroke="var(--line-2)" stroke-width="1"/>
+
+  <rect x="35" y="483" width="132" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="101" y="517" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">intake</text>
+
+  <rect x="187" y="483" width="132" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="253" y="517" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">research</text>
+
+  <rect x="339" y="483" width="132" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="405" y="517" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">define</text>
+
+  <rect x="491" y="483" width="132" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="557" y="517" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">shape</text>
+
+  <rect x="643" y="483" width="132" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="709" y="517" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">decide</text>
+
+  <path d="M 167 511 H 186" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 319 511 H 338" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 471 511 H 490" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 623 511 H 642" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+</svg>

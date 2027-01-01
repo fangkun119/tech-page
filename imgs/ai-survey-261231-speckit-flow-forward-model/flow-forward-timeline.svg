@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576"
+     fill="var(--ink)" role="img" aria-labelledby="fig01Title fig01Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig01Title">Flow-Forward 2026 下半年治理化时间线</title>
+  <desc id="fig01Desc">左侧月份轴自上而下推进，竖直时间线穿过四个蓝色圆点，右侧四张等宽里程碑卡自上而下对应：2026-08 Spec Kit v1.0.0 发布；2026-10 核心解耦（.specify/feature.json 活跃目录指针、/speckit-converge 成标配）；2026-11 Constitution-Only 官方文档化（技术雷达将文档泛滥列入 Caution）；2026-12 flow-forward 扩展入官方社区目录（迭代至 v1.5.1）。时间线底端向下箭头表示演进仍在继续。</desc>
+  <style>
+    svg { display: block; width: 100%; height: auto; }
+    :root {
+      color-scheme: light dark;
+
+      /* Neutral surfaces and lines */
+      --bg: #F8F9FA;
+      --surface: #FFFFFF;
+      --surface-2: #F1F3F4;
+      --surface-3: #E8EAED;
+      --line: #DADCE0;
+      --line-2: #E8EAED;
+      --divider: #E8EAED;
+      --track: #E8EAED;
+      --axis: #80868B;
+
+      /* Text */
+      --ink: #202124;
+      --ink-2: #5F6368;
+      --ink-3: #80868B;
+      --on-color: #FFFFFF;
+
+      /* Semantic solids (strokes / dots / bars / arrows / icons only) */
+      --blue: #1A73E8;
+      --green: #188038;
+      --orange: #E37400;
+      --orange-graphic: #8A5300;
+      --red: #D93025;
+      --purple: #8430CE;
+      --teal: #007B83;
+      --neutral: #80868B;
+
+      /* Tonal containers + paired on-container text */
+      --blue-container: #E8F0FE;
+      --blue-on-container: #185ABC;
+      --green-container: #E6F4EA;
+      --green-on-container: #137333;
+      --orange-container: #FEF7E0;
+      --orange-on-container: #8A5300;
+      --red-container: #FCE8E6;
+      --red-on-container: #A50E0E;
+      --purple-container: #F3E8FD;
+      --purple-on-container: #681DA8;
+      --teal-container: #E4F7FB;
+      --teal-on-container: #006064;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #202124;
+        --surface: #292A2D;
+        --surface-2: #35363A;
+        --surface-3: #35363A;
+        --line: #444746;
+        --line-2: #35363A;
+        --divider: #444746;
+        --track: #35363A;
+        --axis: #9AA0A6;
+
+        --ink: #E8EAED;
+        --ink-2: #9AA0A6;
+        --ink-3: #80868B;
+        --on-color: #202124;
+
+        --blue: #8AB4F8;
+        --green: #81C995;
+        --orange: #FCAD70;
+        --orange-graphic: #FDD663;
+        --red: #F28B82;
+        --purple: #D7AEFB;
+        --teal: #78D9EC;
+        --neutral: #9AA0A6;
+
+        --blue-container: #1E3A5F;
+        --blue-on-container: #A8C7FA;
+        --green-container: #0E2C20;
+        --green-on-container: #A8DAB5;
+        --orange-container: #3E2C00;
+        --orange-on-container: #FDD663;
+        --red-container: #3C1F1E;
+        --red-on-container: #F6AEA9;
+        --purple-container: #2D1B3D;
+        --purple-on-container: #E9D4FF;
+        --teal-container: #0C2E33;
+        --teal-on-container: #A8E8F5;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <marker id="ar-blue" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--blue)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 时间轴主线（x=127 竖直，主流程蓝 1.75px，底端向下箭头） ===== -->
+  <path d="M 127 79 V 530" fill="none" stroke="var(--blue)" stroke-width="1.75"
+        stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ar-blue)"/>
+  <circle cx="127" cy="79" r="5" fill="var(--blue)"/>
+  <circle cx="127" cy="217" r="5" fill="var(--blue)"/>
+  <circle cx="127" cy="355" r="5" fill="var(--blue)"/>
+  <circle cx="127" cy="493" r="5" fill="var(--blue)"/>
+
+  <!-- ===== 月份标签 ×4（左列，20/600 num，基线 = 圆点圆心 + 7） ===== -->
+  <text x="68" y="86" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--ink)">2026-08</text>
+  <text x="68" y="224" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--ink)">2026-10</text>
+  <text x="68" y="362" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--ink)">2026-11</text>
+  <text x="68" y="500" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--ink)">2026-12</text>
+
+  <!-- ===== 里程碑卡 1：2026-08（单标题，垂直居中） ===== -->
+  <rect x="150" y="24" width="850" height="110" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+  <text x="168" y="86" font-size="22" font-weight="600" fill="var(--ink)">Spec Kit <tspan class="num">v1.0.0</tspan> 发布</text>
+
+  <!-- ===== 里程碑卡 2：2026-10（标题 + 两行次级说明，行距 30/28） ===== -->
+  <rect x="150" y="162" width="850" height="110" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+  <text x="168" y="194" font-size="22" font-weight="600" fill="var(--ink)">核心解耦：</text>
+  <text x="168" y="224" font-size="16" font-weight="400" fill="var(--ink-2)">.specify/feature.json 活跃目录指针</text>
+  <text x="168" y="252" font-size="16" font-weight="400" fill="var(--ink-2)">/speckit-converge 成标配</text>
+
+  <!-- ===== 里程碑卡 3：2026-11（标题 + 次级说明） ===== -->
+  <rect x="150" y="300" width="850" height="110" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+  <text x="168" y="347" font-size="22" font-weight="600" fill="var(--ink)">Constitution-Only 官方文档化</text>
+  <text x="168" y="377" font-size="16" font-weight="400" fill="var(--ink-2)">技术雷达将文档泛滥列入 Caution</text>
+
+  <!-- ===== 里程碑卡 4：2026-12（标题 + 次级说明） ===== -->
+  <rect x="150" y="438" width="850" height="110" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+  <text x="168" y="485" font-size="22" font-weight="600" fill="var(--ink)">flow-forward 扩展入官方社区目录</text>
+  <text x="168" y="515" font-size="16" font-weight="400" fill="var(--ink-2)">迭代至 <tspan class="num">v1.5.1</tspan></text>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576"
+     fill="var(--ink)" role="img" aria-labelledby="fig7Title fig7Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig7Title">26 阶段通关对比</title>
+  <desc id="fig7Desc">横向条形图：6 组工具在 26 阶段 CRM 端到端实测中的通关数中位数。Spec Kit v1.5 喂入完整规格获满分 26/26；仅给简报时 OpenSpec 与 CodeMySpec Skills 为 11，Spec Kit v1.5 为 10，BMAD 与 Superpowers 为 7。附 N=3 轮中位数与耗时成本说明，以及 0 到 26 分刻度轴。</desc>
+  <style>
+    :root {
+      --ink:      #1D1D1F;
+      --ink-2:    #6E6E73;
+      --ink-3:    #8E8E93;
+      --line:     #D2D2D7;
+      --line-2:   #E8E8ED;
+      --surface:  #FFFFFF;
+      --surface-2:#F5F5F7;
+      --blue:     #0071E3;
+      --green:    #34C759;
+      --orange:   #FF9500;
+      --red:      #FF3B30;
+      --purple:   #AF52DE;
+      --teal:     #30B0C7;
+      --accent:   var(--blue);
+      --on-color: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:      #F5F5F7;
+        --ink-2:    #A1A1A6;
+        --ink-3:    #8E8E93;
+        --line:     #3A3A3C;
+        --line-2:   #2C2C2E;
+        --surface:  #1C1C1E;
+        --surface-2:#2C2C2E;
+        --blue:     #0A84FF;
+        --green:    #30D158;
+        --orange:   #FF9F0A;
+        --red:      #FF453A;
+        --purple:   #BF5AF2;
+        --teal:     #40C8E0;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+
+  <!-- ===== 外框面板 ===== -->
+  <rect x="11" y="11" width="1002" height="554" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+
+  <!-- ===== 标题区 ===== -->
+  <text x="31" y="46" font-size="22" font-weight="600">实测数据揭示边界：完整规格满分通关，小任务与重提示词代价显著</text>
+  <text x="31" y="102" font-size="18" font-weight="600">一、26 阶段 CRM 端到端实测通关数（中位数，满分 26）</text>
+
+  <!-- 图例 -->
+  <g>
+    <rect x="606" y="88" width="14" height="14" rx="3" fill="var(--green)"/>
+    <text x="628" y="102" font-size="15" fill="var(--ink-2)">完整规格</text>
+    <rect x="706" y="88" width="14" height="14" rx="3" fill="var(--blue)"/>
+    <text x="728" y="102" font-size="15" fill="var(--ink-2)">Spec Kit 仅简报</text>
+    <rect x="862" y="88" width="14" height="14" rx="3" fill="var(--ink-2)"/>
+    <text x="884" y="102" font-size="15" fill="var(--ink-2)">同类框架仅简报</text>
+  </g>
+
+  <!-- 说明行 -->
+  <text x="31" y="134" font-size="15" fill="var(--ink-2)">N=3 轮测试中位数 · 仅简报中位耗时 16.1 分钟 / 成本 $2.53（默认选型 Django + SQLite）；喂入完整规格后全部达成 26/26</text>
+
+  <!-- ===== 网格线 ===== -->
+  <g stroke="var(--line-2)" stroke-width="1">
+    <line x1="330" y1="150" x2="330" y2="474"/>
+    <line x1="424.25" y1="150" x2="424.25" y2="474"/>
+    <line x1="518.5" y1="150" x2="518.5" y2="474"/>
+    <line x1="612.75" y1="150" x2="612.75" y2="474"/>
+    <line x1="707" y1="150" x2="707" y2="474"/>
+    <line x1="820" y1="150" x2="820" y2="474"/>
+  </g>
+
+  <!-- ===== 6 行条形 ===== -->
+  <g>
+    <!-- 行 1：Spec Kit v1.5（完整规格） -->
+    <text x="316" y="189" text-anchor="end" font-size="18">Spec Kit v1.5（完整规格）</text>
+    <rect x="330" y="168" width="490" height="30" rx="3" fill="var(--green)"/>
+    <text x="840" y="189" font-size="18" font-weight="600" class="num">26 / 26</text>
+    <text x="930" y="189" font-size="15" fill="var(--ink-2)">满分通关</text>
+
+    <!-- 行 2：OpenSpec（仅简报） -->
+    <text x="316" y="241" text-anchor="end" font-size="18">OpenSpec（仅简报）</text>
+    <rect x="330" y="220" width="207.4" height="30" rx="3" fill="var(--ink-2)"/>
+    <text x="549.4" y="241" font-size="18" font-weight="600" class="num">11</text>
+
+    <!-- 行 3：CodeMySpec Skills（仅简报） -->
+    <text x="316" y="293" text-anchor="end" font-size="18">CodeMySpec Skills（仅简报）</text>
+    <rect x="330" y="272" width="207.4" height="30" rx="3" fill="var(--ink-2)"/>
+    <text x="549.4" y="293" font-size="18" font-weight="600" class="num">11</text>
+
+    <!-- 行 4：Spec Kit v1.5（仅简报） -->
+    <text x="316" y="345" text-anchor="end" font-size="18">Spec Kit v1.5（仅简报）</text>
+    <rect x="330" y="324" width="188.5" height="30" rx="3" fill="var(--blue)"/>
+    <text x="530.5" y="345" font-size="18" font-weight="600" class="num">10</text>
+
+    <!-- 行 5：BMAD（仅简报） -->
+    <text x="316" y="397" text-anchor="end" font-size="18">BMAD（仅简报）</text>
+    <rect x="330" y="376" width="131.95" height="30" rx="3" fill="var(--ink-2)"/>
+    <text x="473.95" y="397" font-size="18" font-weight="600" class="num">7</text>
+
+    <!-- 行 6：Superpowers（仅简报） -->
+    <text x="316" y="449" text-anchor="end" font-size="18">Superpowers（仅简报）</text>
+    <rect x="330" y="428" width="131.95" height="30" rx="3" fill="var(--ink-2)"/>
+    <text x="473.95" y="449" font-size="18" font-weight="600" class="num">7</text>
+  </g>
+
+  <!-- ===== 横轴与刻度 ===== -->
+  <line x1="330" y1="474" x2="820" y2="474" stroke="var(--line)" stroke-width="1.5"/>
+  <g font-size="15" fill="var(--ink-2)">
+    <text x="330" y="500" text-anchor="middle" class="num">0</text>
+    <text x="424.25" y="500" text-anchor="middle" class="num">5</text>
+    <text x="518.5" y="500" text-anchor="middle" class="num">10</text>
+    <text x="612.75" y="500" text-anchor="middle" class="num">15</text>
+    <text x="707" y="500" text-anchor="middle" class="num">20</text>
+    <text x="820" y="500" text-anchor="end" class="num">26（满分）</text>
+  </g>
+</svg>

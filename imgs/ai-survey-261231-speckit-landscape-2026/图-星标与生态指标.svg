@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576"
+     fill="var(--ink)" role="img" aria-labelledby="fig4Title fig4Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig4Title">2026 年 Spec Kit 社区热度与扩展生态持续走高</title>
+  <desc id="fig4Desc">数据面板：顶部四张指标卡分别展示 GitHub Stars 156.5K（截至 2026-12-22）、最新版本 v1.5.1（发布于 2026-12-15）、代理集成选项 43 项（41 款 Agent + generic/none）、社区组件总数 228 个（186 扩展 + 42 预设）。下方折线图展示 2026-03 至 2026-12 累计 Stars 从 82.6K 增长到 156.5K 的曲线，2026-08 处用橙色虚线标出 v1.0.0 发布里程碑。</desc>
+  <style>
+    :root {
+      --ink:      #1D1D1F;
+      --ink-2:    #6E6E73;
+      --ink-3:    #8E8E93;
+      --line:     #D2D2D7;
+      --line-2:   #E8E8ED;
+      --surface:  #FFFFFF;
+      --surface-2:#F5F5F7;
+      --blue:     #0071E3;
+      --green:    #34C759;
+      --orange:   #FF9500;
+      --red:      #FF3B30;
+      --purple:   #AF52DE;
+      --teal:     #30B0C7;
+      --accent:   var(--blue);
+      --on-color: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:      #F5F5F7;
+        --ink-2:    #A1A1A6;
+        --ink-3:    #8E8E93;
+        --line:     #3A3A3C;
+        --line-2:   #2C2C2E;
+        --surface:  #1C1C1E;
+        --surface-2:#2C2C2E;
+        --blue:     #0A84FF;
+        --green:    #30D158;
+        --orange:   #FF9F0A;
+        --red:      #FF453A;
+        --purple:   #BF5AF2;
+        --teal:     #40C8E0;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+
+  <!-- ===== 外框面板 ===== -->
+  <rect x="11" y="11" width="1002" height="554" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+
+  <!-- ===== 页标题 ===== -->
+  <text x="31" y="46" font-size="22" font-weight="600">2026 年 Spec Kit 社区热度与扩展生态持续走高</text>
+
+  <!-- ===== 指标卡 1：GitHub Stars ===== -->
+  <g>
+    <rect x="29" y="64" width="232" height="124" rx="12"
+          fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="47" y="80" width="28" height="4" rx="2" fill="var(--blue)"/>
+    <text x="47" y="106" font-size="15" fill="var(--ink-2)">GitHub Stars</text>
+    <text x="47" y="146" font-size="28" font-weight="600" class="num">156.5K</text>
+    <text x="47" y="170" font-size="15" fill="var(--ink-2)">截至 2026-12-22</text>
+  </g>
+
+  <!-- ===== 指标卡 2：最新版本 ===== -->
+  <g>
+    <rect x="273" y="64" width="232" height="124" rx="12"
+          fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="291" y="80" width="28" height="4" rx="2" fill="var(--orange)"/>
+    <text x="291" y="106" font-size="15" fill="var(--ink-2)">最新版本</text>
+    <text x="291" y="146" font-size="28" font-weight="600" class="num">v1.5.1</text>
+    <text x="291" y="170" font-size="15" fill="var(--ink-2)">发布于 2026-12-15</text>
+  </g>
+
+  <!-- ===== 指标卡 3：代理集成选项 ===== -->
+  <g>
+    <rect x="517" y="64" width="232" height="124" rx="12"
+          fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="535" y="80" width="28" height="4" rx="2" fill="var(--teal)"/>
+    <text x="535" y="106" font-size="15" fill="var(--ink-2)">代理集成选项</text>
+    <text x="535" y="146" font-size="28" font-weight="600" class="num">43 项</text>
+    <text x="535" y="170" font-size="15" fill="var(--ink-2)">41 款 Agent + generic/none</text>
+  </g>
+
+  <!-- ===== 指标卡 4：社区组件总数 ===== -->
+  <g>
+    <rect x="761" y="64" width="232" height="124" rx="12"
+          fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="779" y="80" width="28" height="4" rx="2" fill="var(--green)"/>
+    <text x="779" y="106" font-size="15" fill="var(--ink-2)">社区组件总数</text>
+    <text x="779" y="146" font-size="28" font-weight="600" class="num">228 个</text>
+    <text x="779" y="170" font-size="15" fill="var(--ink-2)">186 扩展 + 42 预设</text>
+  </g>
+
+  <!-- ===== 图表标题与图例 ===== -->
+  <text x="29" y="220" font-size="18" font-weight="600">GitHub Stars 增长曲线 (千)</text>
+
+  <line x1="600" y1="214" x2="618" y2="214" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="626" y="219" font-size="15" fill="var(--ink-2)">累计 Stars (K)</text>
+
+  <line x1="750" y1="214" x2="768" y2="214" stroke="var(--orange)" stroke-width="1.5"
+        stroke-dasharray="6 5" stroke-linecap="round"/>
+  <text x="776" y="219" font-size="15" fill="var(--ink-2)">v1.0.0 里程碑 (2026-08)</text>
+
+  <!-- ===== 坐标轴 ===== -->
+  <line x1="96" y1="248" x2="96" y2="488" stroke="var(--line)" stroke-width="1.5"/>
+  <line x1="96" y1="488" x2="984" y2="488" stroke="var(--line)" stroke-width="1.5"/>
+
+  <line x1="84" y1="248" x2="96" y2="248" stroke="var(--line)" stroke-width="1"/>
+  <line x1="84" y1="308" x2="96" y2="308" stroke="var(--line)" stroke-width="1"/>
+  <line x1="84" y1="368" x2="96" y2="368" stroke="var(--line)" stroke-width="1"/>
+  <line x1="84" y1="428" x2="96" y2="428" stroke="var(--line)" stroke-width="1"/>
+  <line x1="84" y1="488" x2="96" y2="488" stroke="var(--line)" stroke-width="1"/>
+
+  <text x="76" y="253" text-anchor="end" font-size="15" fill="var(--ink-2)" class="num">180K</text>
+  <text x="76" y="313" text-anchor="end" font-size="15" fill="var(--ink-2)" class="num">150K</text>
+  <text x="76" y="373" text-anchor="end" font-size="15" fill="var(--ink-2)" class="num">120K</text>
+  <text x="76" y="433" text-anchor="end" font-size="15" fill="var(--ink-2)" class="num">90K</text>
+  <text x="76" y="493" text-anchor="end" font-size="15" fill="var(--ink-2)" class="num">60K</text>
+
+  <text x="88" y="514" text-anchor="start" font-size="15" fill="var(--ink-2)" class="num">2026-03</text>
+  <text x="293.3" y="514" text-anchor="middle" font-size="15" fill="var(--ink-2)" class="num">2026-05</text>
+  <text x="392" y="514" text-anchor="middle" font-size="15" fill="var(--ink-2)" class="num">2026-06</text>
+  <text x="490.7" y="514" text-anchor="middle" font-size="15" fill="var(--ink-2)" class="num">2026-07</text>
+  <text x="589.3" y="514" text-anchor="middle" font-size="15" fill="var(--ink-2)" class="num">2026-08</text>
+  <text x="688" y="514" text-anchor="middle" font-size="15" fill="var(--ink-2)" class="num">2026-09</text>
+  <text x="992" y="514" text-anchor="end" font-size="15" fill="var(--ink-2)" class="num">2026-12</text>
+
+  <!-- ===== 里程碑 ===== -->
+  <line x1="589.3" y1="288" x2="589.3" y2="488" stroke="var(--orange)" stroke-width="1.5"
+        stroke-dasharray="6 5" stroke-linecap="round"/>
+  <rect x="529" y="254" width="120" height="30" rx="6"
+        fill="var(--surface-2)" stroke="var(--orange)" stroke-width="1.5"/>
+  <text x="589.3" y="274" text-anchor="middle" font-size="15">v1.0.0 发布</text>
+
+  <!-- ===== 折线与数据点 ===== -->
+  <polyline points="96,442.8 293.3,428 392,375 490.7,358.6 589.3,344 688,328.6 984,295"
+            fill="none" stroke="var(--blue)" stroke-width="2.5"
+            stroke-linejoin="round" stroke-linecap="round"/>
+
+  <circle cx="96" cy="442.8" r="5" fill="var(--blue)"/>
+  <circle cx="293.3" cy="428" r="5" fill="var(--blue)"/>
+  <circle cx="392" cy="375" r="5" fill="var(--blue)"/>
+  <circle cx="490.7" cy="358.6" r="5" fill="var(--blue)"/>
+  <circle cx="589.3" cy="344" r="5" fill="var(--blue)"/>
+  <circle cx="688" cy="328.6" r="5" fill="var(--blue)"/>
+  <circle cx="984" cy="295" r="5" fill="var(--blue)"/>
+
+  <!-- ===== 数值标签 ===== -->
+  <text x="108" y="430" text-anchor="start" font-size="18" font-weight="600" class="num">82.6</text>
+  <text x="293.3" y="452" text-anchor="middle" font-size="18" font-weight="600" class="num">90.0</text>
+  <text x="392" y="363" text-anchor="middle" font-size="18" font-weight="600" class="num">116.5</text>
+  <text x="490.7" y="346" text-anchor="middle" font-size="18" font-weight="600" class="num">124.7</text>
+  <text x="612" y="366" text-anchor="start" font-size="18" font-weight="600" class="num">132.0</text>
+  <text x="688" y="316" text-anchor="middle" font-size="18" font-weight="600" class="num">139.7</text>
+  <text x="996" y="283" text-anchor="end" font-size="18" font-weight="600" class="num">156.5</text>
+</svg>

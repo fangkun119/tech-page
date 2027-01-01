@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576"
+     fill="var(--ink)" role="img" aria-labelledby="fig10Title fig10Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig10Title">三轨研发流：从需求判断到五类落地路径</title>
+  <desc id="fig10Desc">左侧判断菱形「需求确定性」向右分出五条正交连线，落到右侧五个结果行：模糊新想法进入 assess 五步立项，其下再分出补充或放弃（needs-clarification / kill）与进入 SDD（go）；复杂特性经 /speckit-specify 进入 SDD；线上缺陷走 bug 流程（bug-assess → bug-fix → bug-test）；10 分钟能审完的微调走普通对话搞定。语义色只用于描边、圆点与箭头，文字均为深色 ink 系列。</desc>
+  <style>
+    :root {
+      --ink:      #1D1D1F;
+      --ink-2:    #6E6E73;
+      --ink-3:    #8E8E93;
+      --line:     #D2D2D7;
+      --line-2:   #E8E8ED;
+      --surface:  #FFFFFF;
+      --surface-2:#F5F5F7;
+      --blue:     #0071E3;
+      --green:    #34C759;
+      --orange:   #FF9500;
+      --red:      #FF3B30;
+      --purple:   #AF52DE;
+      --teal:     #30B0C7;
+      --accent:   var(--blue);
+      --on-color: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:      #F5F5F7;
+        --ink-2:    #A1A1A6;
+        --ink-3:    #8E8E93;
+        --line:     #3A3A3C;
+        --line-2:   #2C2C2E;
+        --surface:  #1C1C1E;
+        --surface-2:#2C2C2E;
+        --blue:     #0A84FF;
+        --green:    #30D158;
+        --orange:   #FF9F0A;
+        --red:      #FF453A;
+        --purple:   #BF5AF2;
+        --teal:     #40C8E0;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--ink-3)"/>
+    </marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--blue)"/>
+    </marker>
+    <marker id="ar-t" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--teal)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 内容外框：锁定四边距画布 11px ===== -->
+  <rect x="11" y="11" width="1002" height="554" rx="12"
+        fill="none" stroke="var(--line)" stroke-width="1.5"/>
+
+  <!-- ===== 左侧 DecisionDiamond：需求确定性 ===== -->
+  <polygon points="190,228 340,288 190,348 40,288"
+           fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="190" y="294" text-anchor="middle" font-size="18" font-weight="400"
+        fill="var(--ink)">需求确定性</text>
+
+  <!-- ===== 右侧 ResultRow ×5 ===== -->
+  <!-- 行 A：assess 五步立项 -->
+  <rect x="600" y="30" width="413" height="72" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <circle cx="626" cy="66" r="4" fill="var(--blue)"/>
+  <text x="642" y="72" text-anchor="start" font-size="18" font-weight="400"
+        fill="var(--ink)">assess 五步立项</text>
+
+  <!-- 行 B：补充或放弃 -->
+  <rect x="600" y="130" width="220" height="60" rx="12"
+        fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+  <circle cx="626" cy="160" r="4" fill="var(--red)"/>
+  <text x="642" y="166" text-anchor="start" font-size="18" font-weight="400"
+        fill="var(--ink)">补充或放弃</text>
+
+  <!-- 行 C：/speckit-specify 进入 SDD -->
+  <rect x="600" y="220" width="413" height="72" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <circle cx="626" cy="256" r="4" fill="var(--blue)"/>
+  <text x="642" y="262" text-anchor="start" font-size="18" font-weight="400"
+        fill="var(--ink)">/speckit-specify 进入 SDD</text>
+
+  <!-- 行 D：bug 流程（两行） -->
+  <rect x="600" y="340" width="413" height="80" rx="12"
+        fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <circle cx="626" cy="380" r="4" fill="var(--teal)"/>
+  <text x="642" y="374" text-anchor="start" font-size="18" font-weight="400"
+        fill="var(--ink)">bug 流程：bug-assess → bug-fix</text>
+  <text x="642" y="400" text-anchor="start" font-size="18" font-weight="400"
+        fill="var(--ink)">→ bug-test</text>
+
+  <!-- 行 E：普通对话搞定 -->
+  <rect x="600" y="450" width="413" height="64" rx="12"
+        fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.5"/>
+  <circle cx="626" cy="482" r="4" fill="var(--green)"/>
+  <text x="642" y="488" text-anchor="start" font-size="18" font-weight="400"
+        fill="var(--ink)">普通对话搞定</text>
+
+  <!-- ===== 正交连接线 ===== -->
+  <!-- 菱形顶 → 行 A -->
+  <path d="M 190 228 V 66 H 599" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <!-- 菱形右 → 行 C -->
+  <path d="M 340 288 H 460 V 256 H 599" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <!-- 菱形右 → 行 D -->
+  <path d="M 340 288 H 430 V 380 H 599" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <!-- 菱形底 → 行 E -->
+  <path d="M 190 348 V 482 H 599" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <!-- 行 A → 行 B（needs-clarification / kill） -->
+  <path d="M 700 102 V 129" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+  <!-- 行 A → 行 C（go） -->
+  <path d="M 950 102 V 219" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+
+  <!-- ===== 分支标签（16/400 ink-2，置于线外侧净空 ≥6px） ===== -->
+  <text x="380" y="56" text-anchor="start" font-size="16" font-weight="400"
+        fill="var(--ink-2)">模糊新想法</text>
+  <text x="470" y="246" text-anchor="start" font-size="16" font-weight="400"
+        fill="var(--ink-2)">复杂特性</text>
+  <text x="440" y="370" text-anchor="start" font-size="16" font-weight="400"
+        fill="var(--ink-2)">线上缺陷</text>
+  <text x="340" y="472" text-anchor="start" font-size="16" font-weight="400"
+        fill="var(--ink-2)">10 分钟能审完的微调</text>
+  <text x="712" y="120" text-anchor="start" font-size="16" font-weight="400"
+        fill="var(--ink-2)">needs-clarification / kill</text>
+  <text x="962" y="170" text-anchor="start" font-size="16" font-weight="400"
+        fill="var(--ink-2)">go</text>
+</svg>

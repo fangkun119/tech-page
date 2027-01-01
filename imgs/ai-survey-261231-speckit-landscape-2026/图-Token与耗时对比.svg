@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576"
+     fill="var(--ink)" role="img" aria-labelledby="fig8Title fig8Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig8Title">Token 消耗与耗时对比：lean 预设与全套流程的性价比边界</title>
+  <desc id="fig8Desc">上下两节横向条形数据面板。上半节对比单次工作流提示词 Token 消耗：标准完整 Spec Kit 流程为 18,799 Tokens（橙色条），启用 lean 预设为 863 Tokens（青色条）并标注 -95.4%；横轴 0 至 20,000。下半节对比简单小功能开发与评审总耗时：Spec Kit 全流程共 243.5 分钟（红色人工评审 210 分钟加紫色代理执行 33.5 分钟）并标注约 9 倍开销，直接迭代对话为 23 分钟（15 分钟人工加 8 分钟代理）；横轴 0 至 250 分钟。底部三行图注说明三组独立社区实测呈现的真实性价比边界。</desc>
+  <style>
+    :root {
+      --ink:      #1D1D1F;
+      --ink-2:    #6E6E73;
+      --ink-3:    #8E8E93;
+      --line:     #D2D2D7;
+      --line-2:   #E8E8ED;
+      --surface:  #FFFFFF;
+      --surface-2:#F5F5F7;
+      --blue:     #0071E3;
+      --green:    #34C759;
+      --orange:   #FF9500;
+      --red:      #FF3B30;
+      --purple:   #AF52DE;
+      --teal:     #30B0C7;
+      --accent:   var(--blue);
+      --on-color: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:      #F5F5F7;
+        --ink-2:    #A1A1A6;
+        --ink-3:    #8E8E93;
+        --line:     #3A3A3C;
+        --line-2:   #2C2C2E;
+        --surface:  #1C1C1E;
+        --surface-2:#2C2C2E;
+        --blue:     #0A84FF;
+        --green:    #30D158;
+        --orange:   #FF9F0A;
+        --red:      #FF453A;
+        --purple:   #BF5AF2;
+        --teal:     #40C8E0;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+
+  <!-- ===== 外框面板 ===== -->
+  <rect x="11" y="11" width="1002" height="554" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+
+  <!-- ===== 上半节：Token 消耗 ===== -->
+  <text x="31" y="46" font-size="18" font-weight="600">二、单次工作流提示词 Token 消耗对比（Tokens）</text>
+
+  <rect x="800" y="32" width="14" height="14" rx="3" fill="var(--orange)"/>
+  <text x="822" y="46" font-size="15" font-weight="400" fill="var(--ink-2)">标准流程</text>
+  <rect x="910" y="32" width="14" height="14" rx="3" fill="var(--teal)"/>
+  <text x="932" y="46" font-size="15" font-weight="400" fill="var(--ink-2)">lean 预设</text>
+
+  <text x="31" y="74" font-size="15" font-weight="400" fill="var(--ink-2)">社区 Token 成本拆解（Chew Loong Nian）· 启用 lean 预设可将单次工作流提示词体积压降 95.4%</text>
+
+  <!-- 竖向网格线 -->
+
+  <!-- 行 1：标准完整 Spec Kit 流程 -->
+  <text x="250" y="117" text-anchor="end" font-size="18" font-weight="400">标准完整 Spec Kit 流程</text>
+  <rect x="266" y="96" width="511.3" height="30" rx="3" fill="var(--orange)"/>
+  <text x="787" y="117" font-size="18" font-weight="600" class="num">18,799</text>
+
+  <!-- 行 2：启用 lean 预设 -->
+  <text x="250" y="161" text-anchor="end" font-size="18" font-weight="400">启用 lean 预设</text>
+  <rect x="266" y="140" width="23.5" height="30" rx="3" fill="var(--teal)"/>
+  <text x="300" y="161" font-size="18" font-weight="600" class="num">863</text>
+  <rect x="345" y="142" width="80" height="26" rx="6"
+        fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="385" y="160" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)" class="num">-95.4%</text>
+
+  <!-- 横轴与刻度 -->
+  <line x1="266" y1="184" x2="810" y2="184" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="266" y="208" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink-2)" class="num">0</text>
+  <text x="402" y="208" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink-2)" class="num">5,000</text>
+  <text x="538" y="208" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink-2)" class="num">10,000</text>
+  <text x="674" y="208" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink-2)" class="num">15,000</text>
+  <text x="810" y="208" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink-2)" class="num">20,000</text>
+
+  <!-- 分隔线 -->
+  <line x1="29" y1="222" x2="995" y2="222" stroke="var(--line-2)" stroke-width="1"/>
+
+  <!-- ===== 下半节：耗时 ===== -->
+  <text x="31" y="254" font-size="18" font-weight="600">三、简单小功能开发与评审总耗时对比（分钟）</text>
+
+  <rect x="820" y="240" width="14" height="14" rx="3" fill="var(--red)"/>
+  <text x="842" y="254" font-size="15" font-weight="400" fill="var(--ink-2)">人工评审</text>
+  <rect x="925" y="240" width="14" height="14" rx="3" fill="var(--purple)"/>
+  <text x="947" y="254" font-size="15" font-weight="400" fill="var(--ink-2)">代理执行</text>
+
+  <text x="31" y="282" font-size="15" font-weight="400" fill="var(--ink-2)">Scott Logic 689 行代码功能实测 · Spec Kit 全流程额外产出 2,577 行 Markdown 规格文档，人工评审耗时占总耗时 86%</text>
+
+  <!-- 行 1：Spec Kit 全流程 -->
+  <text x="298" y="313" text-anchor="end" font-size="18" font-weight="400">Spec Kit 全流程</text>
+  <text x="298" y="337" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink-2)">3.5h 人工评审 + 33.5m 代理</text>
+  <rect x="310" y="300" width="495.6" height="34" rx="3" fill="var(--red)"/>
+  <rect x="805.6" y="300" width="79.1" height="34" rx="3" fill="var(--purple)"/>
+  <text x="896" y="323" font-size="18" font-weight="600" class="num">243.5 分钟</text>
+  <rect x="896" y="336" width="100" height="26" rx="6"
+        fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.5"/>
+  <text x="946" y="354" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)" class="num">约 9 倍开销</text>
+
+  <!-- 行 2：直接迭代对话 -->
+  <text x="298" y="403" text-anchor="end" font-size="18" font-weight="400">直接迭代对话</text>
+  <text x="298" y="427" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink-2)">15m 人工评审 + 8m 代理</text>
+  <rect x="310" y="392" width="35.4" height="30" rx="3" fill="var(--red)"/>
+  <rect x="345.4" y="392" width="18.9" height="30" rx="3" fill="var(--purple)"/>
+  <text x="376" y="413" font-size="18" font-weight="600" class="num">23 分钟</text>
+
+  <!-- 横轴与刻度 -->
+  <line x1="310" y1="456" x2="900" y2="456" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="310" y="480" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink-2)" class="num">0</text>
+  <text x="428" y="480" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink-2)" class="num">50</text>
+  <text x="546" y="480" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink-2)" class="num">100</text>
+  <text x="664" y="480" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink-2)" class="num">150</text>
+  <text x="782" y="480" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink-2)" class="num">200</text>
+  <text x="900" y="480" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink-2)" class="num">250 分钟</text>
+
+  <!-- 底部图注 3 行 -->
+  <text x="31" y="506" font-size="15" font-weight="400" fill="var(--ink-2)">三组独立社区实测呈现 Spec Kit 真实性价比边界：顶层显示 26 阶段 CRM 盲测中各框架仅凭简报均卡在 7-11 关，</text>
+  <text x="31" y="530" font-size="15" font-weight="400" fill="var(--ink-2)">但喂入完整规格后全部达成 26/26；中层显示启用 lean 预设可将流程 Token 压降 95.4%；</text>
+  <text x="31" y="554" font-size="15" font-weight="400" fill="var(--ink-2)">底层警示在简单小功能上强走全套流程，人工评审耗时会被放大约 9 倍。</text>
+</svg>

@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576"
+     fill="var(--ink)" role="img" aria-labelledby="fig02Title fig02Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig02Title">绿地项目与棕地项目的五步 Flow-Forward 路线对比</title>
+  <desc id="fig02Desc">左右两块面板对比。左面板蓝描边，标题绿地项目（0→1→N），五个蓝描边流程节点自上而下：装 CLI 初始化（装 flow-forward 扩展）、/speckit-constitution 立规矩（写死持久化条款）、第 1 轮 MVP（specs/001-xxx/ 全流程跑完）、同 PR 合并（lock 上锁 + 忽略规则屏蔽）、需求变更：直接开（specs/002-yyy/ 前向演进）。右面板紫描边，标题棕地项目（老仓库无痛接入），五个紫描边流程节点自上而下：干净基线（specify init --here 原地接入）、扫老代码反推真实宪法、001 = 边界清晰中小增量（写死兼容红线）、贴老架构规划与收敛（合并时知识提纯）、合并后同样冻结上锁。每个节点左上角有步骤序号徽标 1–5，面板内箭头自上而下实线连接，左列蓝色、右列紫色。</desc>
+  <style>
+    svg { display: block; width: 100%; height: auto; }
+    :root {
+      color-scheme: light dark;
+      --bg: #F8F9FA;
+      --surface: #FFFFFF;
+      --surface-2: #F1F3F4;
+      --surface-3: #E8EAED;
+      --line: #DADCE0;
+      --line-2: #E8EAED;
+      --divider: #E8EAED;
+      --track: #E8EAED;
+      --axis: #80868B;
+      --ink: #202124;
+      --ink-2: #5F6368;
+      --ink-3: #80868B;
+      --on-color: #FFFFFF;
+      --blue: #1A73E8;
+      --green: #188038;
+      --orange: #E37400;
+      --orange-graphic: #8A5300;
+      --red: #D93025;
+      --purple: #8430CE;
+      --teal: #007B83;
+      --neutral: #80868B;
+      --blue-container: #E8F0FE;
+      --blue-on-container: #185ABC;
+      --green-container: #E6F4EA;
+      --green-on-container: #137333;
+      --orange-container: #FEF7E0;
+      --orange-on-container: #8A5300;
+      --red-container: #FCE8E6;
+      --red-on-container: #A50E0E;
+      --purple-container: #F3E8FD;
+      --purple-on-container: #681DA8;
+      --teal-container: #E4F7FB;
+      --teal-on-container: #006064;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #202124;
+        --surface: #292A2D;
+        --surface-2: #35363A;
+        --surface-3: #35363A;
+        --line: #444746;
+        --line-2: #35363A;
+        --divider: #444746;
+        --track: #35363A;
+        --axis: #9AA0A6;
+        --ink: #E8EAED;
+        --ink-2: #9AA0A6;
+        --ink-3: #80868B;
+        --on-color: #202124;
+        --blue: #8AB4F8;
+        --green: #81C995;
+        --orange: #FCAD70;
+        --orange-graphic: #FDD663;
+        --red: #F28B82;
+        --purple: #D7AEFB;
+        --teal: #78D9EC;
+        --neutral: #9AA0A6;
+        --blue-container: #1E3A5F;
+        --blue-on-container: #A8C7FA;
+        --green-container: #0E2C20;
+        --green-on-container: #A8DAB5;
+        --orange-container: #3E2C00;
+        --orange-on-container: #FDD663;
+        --red-container: #3C1F1E;
+        --red-on-container: #F6AEA9;
+        --purple-container: #2D1B3D;
+        --purple-on-container: #E9D4FF;
+        --teal-container: #0C2E33;
+        --teal-on-container: #A8E8F5;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--blue)"/>
+    </marker>
+    <marker id="ar-p" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--purple)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 左面板：绿地项目（blue = 主流程语义） ===== -->
+  <rect x="24" y="24" width="472" height="528" rx="16"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+  <rect x="40" y="49" width="4" height="19" rx="2" fill="var(--blue)"/>
+  <text x="56" y="64" font-size="22" font-weight="600" fill="var(--ink)">绿地项目（<tspan class="num">0→1→N</tspan>）</text>
+  <line x1="42" y1="76" x2="478" y2="76" stroke="var(--line-2)" stroke-width="1"/>
+
+  <!-- 左面板节点 1 -->
+  <rect x="42" y="88" width="436" height="80" rx="12"
+        fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1"/>
+  <rect x="58" y="108" width="4" height="40" rx="2" fill="var(--blue)"/>
+  <circle cx="88" cy="128" r="16" fill="var(--blue-container)"/>
+  <text x="88" y="135" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--blue-on-container)">1</text>
+  <text x="116" y="117" class="num" font-size="18" font-weight="400" fill="var(--ink)">装 CLI 初始化</text>
+  <text x="116" y="145" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">装 flow-forward 扩展</text>
+
+  <!-- 左面板节点 2 -->
+  <rect x="42" y="180" width="436" height="80" rx="12"
+        fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1"/>
+  <rect x="58" y="200" width="4" height="40" rx="2" fill="var(--blue)"/>
+  <circle cx="88" cy="220" r="16" fill="var(--blue-container)"/>
+  <text x="88" y="227" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--blue-on-container)">2</text>
+  <text x="116" y="209" class="num" font-size="18" font-weight="400" fill="var(--ink)">/speckit-constitution 立规矩</text>
+  <text x="116" y="237" font-size="16" font-weight="400" fill="var(--ink-2)">写死持久化条款</text>
+
+  <!-- 左面板节点 3 -->
+  <rect x="42" y="272" width="436" height="80" rx="12"
+        fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1"/>
+  <rect x="58" y="292" width="4" height="40" rx="2" fill="var(--blue)"/>
+  <circle cx="88" cy="332" r="16" fill="var(--blue-container)"/>
+  <text x="88" y="339" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--blue-on-container)">3</text>
+  <text x="116" y="301" class="num" font-size="18" font-weight="400" fill="var(--ink)">第 1 轮 MVP</text>
+  <text x="116" y="329" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">specs/001-xxx/ 全流程跑完</text>
+
+  <!-- 左面板节点 4 -->
+  <rect x="42" y="364" width="436" height="80" rx="12"
+        fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1"/>
+  <rect x="58" y="384" width="4" height="40" rx="2" fill="var(--blue)"/>
+  <circle cx="88" cy="424" r="16" fill="var(--blue-container)"/>
+  <text x="88" y="431" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--blue-on-container)">4</text>
+  <text x="116" y="393" class="num" font-size="18" font-weight="400" fill="var(--ink)">同 PR 合并</text>
+  <text x="116" y="421" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">lock 上锁 + 忽略规则屏蔽</text>
+
+  <!-- 左面板节点 5 -->
+  <rect x="42" y="456" width="436" height="80" rx="12"
+        fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1"/>
+  <rect x="58" y="476" width="4" height="40" rx="2" fill="var(--blue)"/>
+  <circle cx="88" cy="516" r="16" fill="var(--blue-container)"/>
+  <text x="88" y="523" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--blue-on-container)">5</text>
+  <text x="116" y="485" font-size="18" font-weight="400" fill="var(--ink)">需求变更：直接开</text>
+  <text x="116" y="513" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">specs/002-yyy/ 前向演进</text>
+
+  <!-- 左面板箭头（自上而下，蓝） -->
+  <path d="M 260 170 V 178" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 260 262 V 270" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 260 354 V 362" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 260 446 V 454" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+
+  <!-- ===== 右面板：棕地项目（purple = 策略/约定路线语义） ===== -->
+  <rect x="528" y="24" width="472" height="528" rx="16"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+  <rect x="540" y="49" width="4" height="19" rx="2" fill="var(--purple)"/>
+  <text x="556" y="64" font-size="22" font-weight="600" fill="var(--ink)">棕地项目（老仓库无痛接入）</text>
+  <line x1="546" y1="76" x2="982" y2="76" stroke="var(--line-2)" stroke-width="1"/>
+
+  <!-- 右面板节点 1 -->
+  <rect x="546" y="88" width="436" height="80" rx="12"
+        fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1"/>
+  <rect x="562" y="108" width="4" height="40" rx="2" fill="var(--purple)"/>
+  <circle cx="592" cy="128" r="16" fill="var(--purple-container)"/>
+  <text x="592" y="135" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--purple-on-container)">1</text>
+  <text x="620" y="117" font-size="18" font-weight="400" fill="var(--ink)">干净基线</text>
+  <text x="620" y="145" class="num" font-size="16" font-weight="400" fill="var(--ink-2)">specify init --here 原地接入</text>
+
+  <!-- 右面板节点 2（单行，垂直居中） -->
+  <rect x="546" y="180" width="436" height="80" rx="12"
+        fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1"/>
+  <rect x="562" y="200" width="4" height="40" rx="2" fill="var(--purple)"/>
+  <circle cx="592" cy="220" r="16" fill="var(--purple-container)"/>
+  <text x="592" y="227" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--purple-on-container)">2</text>
+  <text x="620" y="226" font-size="18" font-weight="400" fill="var(--ink)">扫老代码反推真实宪法</text>
+
+  <!-- 右面板节点 3 -->
+  <rect x="546" y="272" width="436" height="80" rx="12"
+        fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1"/>
+  <rect x="562" y="292" width="4" height="40" rx="2" fill="var(--purple)"/>
+  <circle cx="592" cy="332" r="16" fill="var(--purple-container)"/>
+  <text x="592" y="339" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--purple-on-container)">3</text>
+  <text x="620" y="301" class="num" font-size="18" font-weight="400" fill="var(--ink)">001 = 边界清晰中小增量</text>
+  <text x="620" y="329" font-size="16" font-weight="400" fill="var(--ink-2)">写死兼容红线</text>
+
+  <!-- 右面板节点 4 -->
+  <rect x="546" y="364" width="436" height="80" rx="12"
+        fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1"/>
+  <rect x="562" y="384" width="4" height="40" rx="2" fill="var(--purple)"/>
+  <circle cx="592" cy="424" r="16" fill="var(--purple-container)"/>
+  <text x="592" y="431" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--purple-on-container)">4</text>
+  <text x="620" y="393" font-size="18" font-weight="400" fill="var(--ink)">贴老架构规划与收敛</text>
+  <text x="620" y="421" font-size="16" font-weight="400" fill="var(--ink-2)">合并时知识提纯</text>
+
+  <!-- 右面板节点 5（单行，垂直居中） -->
+  <rect x="546" y="456" width="436" height="80" rx="12"
+        fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="1"/>
+  <rect x="562" y="476" width="4" height="40" rx="2" fill="var(--purple)"/>
+  <circle cx="592" cy="516" r="16" fill="var(--purple-container)"/>
+  <text x="592" y="523" text-anchor="middle" class="num" font-size="20" font-weight="600" fill="var(--purple-on-container)">5</text>
+  <text x="620" y="502" font-size="18" font-weight="400" fill="var(--ink)">合并后同样冻结上锁</text>
+
+  <!-- 右面板箭头（自上而下，紫） -->
+  <path d="M 764 170 V 178" fill="none" stroke="var(--purple)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-p)"/>
+  <path d="M 764 262 V 270" fill="none" stroke="var(--purple)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-p)"/>
+  <path d="M 764 354 V 362" fill="none" stroke="var(--purple)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-p)"/>
+  <path d="M 764 446 V 454" fill="none" stroke="var(--purple)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-p)"/>
+</svg>

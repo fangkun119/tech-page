@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576"
+     fill="var(--ink)" role="img" aria-labelledby="fig11Title fig11Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig11Title">双轮迭代流程：阶段零、第一轮 001 与第二轮 002</title>
+  <desc id="fig11Desc">三条阶段带纵向堆叠。阶段零：干净分支做初始化与扩展配置，经深度扫描与 /speckit-constitution 沉淀项目宪法。第一轮迭代 001 为基础设施容器化：Specify 经 Clarify 门禁进入 Plan 与 Tasks，再经 Analyze 门禁进入分段 Implement，随后 Converge 与真实测试加 PR，Implement 与 Converge 之间有青色闭环回路。第二轮迭代 002 为 Headless REST API 并保留 001 只读审计：新分支 Specify 经 Clarify 门禁进入复用 001 的 Plan 与 Tasks，再经 Analyze 门禁、分段 Implement、Converge、接口实测加 PR，同样带青色闭环回路。右下角为旁路说明：修 Bug 走 bug 扩展，立项走 assess 扩展。</desc>
+  <style>
+    :root {
+      --ink:      #1D1D1F;
+      --ink-2:    #6E6E73;
+      --ink-3:    #8E8E93;
+      --line:     #D2D2D7;
+      --line-2:   #E8E8ED;
+      --surface:  #FFFFFF;
+      --surface-2:#F5F5F7;
+      --blue:     #0071E3;
+      --green:    #34C759;
+      --orange:   #FF9500;
+      --red:      #FF3B30;
+      --purple:   #AF52DE;
+      --teal:     #30B0C7;
+      --accent:   var(--blue);
+      --on-color: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:      #F5F5F7;
+        --ink-2:    #A1A1A6;
+        --ink-3:    #8E8E93;
+        --line:     #3A3A3C;
+        --line-2:   #2C2C2E;
+        --surface:  #1C1C1E;
+        --surface-2:#2C2C2E;
+        --blue:     #0A84FF;
+        --green:    #30D158;
+        --orange:   #FF9F0A;
+        --red:      #FF453A;
+        --purple:   #BF5AF2;
+        --teal:     #40C8E0;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--ink-3)"/>
+    </marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--blue)"/>
+    </marker>
+    <marker id="ar-t" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--teal)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 阶段带 1：阶段零 ===== -->
+  <rect x="11" y="11" width="1002" height="136" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="31" y="39" font-size="18" font-weight="600" fill="var(--ink)">阶段零：存量接入与一次建完</text>
+
+  <rect x="35" y="62" width="240" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="155" y="86" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">干净分支</text>
+  <text x="155" y="110" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">init &amp; 扩展配置</text>
+
+  <rect x="315" y="62" width="300" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="465" y="86" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">深度扫描</text>
+  <text x="465" y="110" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">/speckit-constitution</text>
+
+  <rect x="655" y="62" width="280" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="795" y="86" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">沉淀项目宪法</text>
+  <text x="795" y="110" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">(constitution.md)</text>
+
+  <path d="M 275 90 H 314" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 615 90 H 654" fill="none" stroke="var(--blue)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+  <path d="M 795 118 V 155 H 89 V 162" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+
+  <!-- ===== 阶段带 2：第一轮迭代（001 基础设施容器化） ===== -->
+  <rect x="11" y="163" width="1002" height="180" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="31" y="191" font-size="18" font-weight="600" fill="var(--ink)">第一轮迭代：001-基础设施容器化（Flow-Forward）</text>
+  <text x="993" y="190" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink-2)">橙色菱形 = 人工门禁</text>
+
+  <rect x="35" y="214" width="108" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="89" y="248" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Specify</text>
+
+  <polygon points="229,200 301,242 229,284 157,242"
+           fill="var(--surface-2)" stroke="var(--orange)" stroke-width="1.5"/>
+  <text x="229" y="248" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Clarify</text>
+
+  <rect x="315" y="214" width="120" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="375" y="238" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Plan</text>
+  <text x="375" y="262" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Tasks</text>
+
+  <polygon points="521,200 593,242 521,284 449,242"
+           fill="var(--surface-2)" stroke="var(--orange)" stroke-width="1.5"/>
+  <text x="521" y="248" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Analyze</text>
+
+  <rect x="607" y="214" width="110" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="662" y="238" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">分段</text>
+  <text x="662" y="262" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Implement</text>
+
+  <rect x="737" y="214" width="104" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="789" y="248" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Converge</text>
+
+  <rect x="861" y="214" width="124" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="923" y="238" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">真实测试</text>
+  <text x="923" y="262" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">+ PR</text>
+
+  <path d="M 143 242 H 156" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+  <path d="M 302 242 H 314" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+  <path d="M 435 242 H 448" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+  <path d="M 594 242 H 606" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+  <path d="M 717 242 H 736" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+  <path d="M 841 242 H 860" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+
+  <path d="M 662 214 V 198 H 789 V 213" fill="none" stroke="var(--teal)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-t)"/>
+  <path d="M 789 270 V 286 H 662 V 271" fill="none" stroke="var(--teal)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-t)"/>
+
+  <path d="M 923 270 V 351 H 89 V 358" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+
+  <!-- ===== 阶段带 3：第二轮迭代（002 Headless REST API） ===== -->
+  <rect x="11" y="359" width="1002" height="206" rx="12"
+        fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="31" y="387" font-size="18" font-weight="600" fill="var(--ink)">第二轮迭代：002-Headless REST API（保留 001 只读审计）</text>
+
+  <rect x="35" y="410" width="110" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="90" y="434" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">新分支</text>
+  <text x="90" y="458" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Specify</text>
+
+  <polygon points="229,396 301,438 229,480 157,438"
+           fill="var(--surface-2)" stroke="var(--orange)" stroke-width="1.5"/>
+  <text x="229" y="444" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Clarify</text>
+
+  <rect x="313" y="410" width="150" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="388" y="434" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Plan：复用 001</text>
+  <text x="388" y="458" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">&amp; Tasks</text>
+
+  <polygon points="547,396 619,438 547,480 475,438"
+           fill="var(--surface-2)" stroke="var(--orange)" stroke-width="1.5"/>
+  <text x="547" y="444" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Analyze</text>
+
+  <rect x="631" y="410" width="104" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="683" y="434" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">分段</text>
+  <text x="683" y="458" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Implement</text>
+
+  <rect x="753" y="410" width="96" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="801" y="444" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">Converge</text>
+
+  <rect x="867" y="410" width="120" height="56" rx="12"
+        fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="927" y="434" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">接口实测</text>
+  <text x="927" y="458" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">+ PR</text>
+
+  <path d="M 145 438 H 156" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+  <path d="M 302 438 H 312" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+  <path d="M 463 438 H 474" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+  <path d="M 620 438 H 630" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+  <path d="M 735 438 H 752" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+  <path d="M 849 438 H 866" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+
+  <path d="M 683 410 V 394 H 801 V 409" fill="none" stroke="var(--teal)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-t)"/>
+  <path d="M 801 466 V 482 H 683 V 467" fill="none" stroke="var(--teal)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-t)"/>
+
+  <text x="987" y="552" text-anchor="end" font-size="15" font-weight="400"
+        fill="var(--ink-2)">旁路：修 Bug 走 bug 扩展 / 立项走 assess 扩展</text>
+</svg>

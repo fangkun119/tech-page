@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576"
+     fill="var(--ink)" role="img" aria-labelledby="fig2Title fig2Desc"
+     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title id="fig2Title">五大原语分层架构：四层平台与右侧 Bundles 分发</title>
+  <desc id="fig2Desc">自上而下四层：内置研发流程层含 SDD 闭环、Bug 修复、立项评估三张节点卡；五大核心原语层含 Integrations、Extensions、Presets、Workflows、Workflow Steps 五张节点卡，横向箭头相连并指向右侧青绿色 Bundles 竖条；分层目录与信任边界含可安装白名单源与仅发现源两框；项目状态与自省底座含 .specify/ 与 feature.json、Artifact 清单栈、本地 MCP 服务三卡。底部说明卡概述 2026 年底从线性命令集演进为分层可扩展平台。</desc>
+  <style>
+    :root {
+      --ink:      #1D1D1F;
+      --ink-2:    #6E6E73;
+      --ink-3:    #8E8E93;
+      --line:     #D2D2D7;
+      --line-2:   #E8E8ED;
+      --surface:  #FFFFFF;
+      --surface-2:#F5F5F7;
+      --blue:     #0071E3;
+      --green:    #34C759;
+      --orange:   #FF9500;
+      --red:      #FF3B30;
+      --purple:   #AF52DE;
+      --teal:     #30B0C7;
+      --accent:   var(--blue);
+      --on-color: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:      #F5F5F7;
+        --ink-2:    #A1A1A6;
+        --ink-3:    #8E8E93;
+        --line:     #3A3A3C;
+        --line-2:   #2C2C2E;
+        --surface:  #1C1C1E;
+        --surface-2:#2C2C2E;
+        --blue:     #0A84FF;
+        --green:    #30D158;
+        --orange:   #FF9F0A;
+        --red:      #FF453A;
+        --purple:   #BF5AF2;
+        --teal:     #40C8E0;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--ink-3)"/>
+    </marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--blue)"/>
+    </marker>
+    <marker id="ar-t" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--teal)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 层 1：内置研发流程层 ===== -->
+  <g>
+    <rect x="11" y="11" width="888" height="112" rx="12"
+          fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="31" y="39" font-size="18" font-weight="600" fill="var(--ink)">内置研发流程层</text>
+
+    <rect x="33" y="52" width="260" height="62" rx="12"
+          fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="163" y="81" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">SDD 闭环</text>
+    <text x="163" y="103" text-anchor="middle" font-size="16" fill="var(--ink-2)">Specify → Converge</text>
+
+    <rect x="321" y="52" width="260" height="62" rx="12"
+          fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="451" y="81" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Bug 修复</text>
+    <text x="451" y="103" text-anchor="middle" font-size="16" fill="var(--ink-2)">Assess → Fix → Test</text>
+
+    <rect x="609" y="52" width="260" height="62" rx="12"
+          fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="739" y="81" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">立项评估</text>
+    <text x="739" y="103" text-anchor="middle" font-size="16" fill="var(--ink-2)">Intake → Decide</text>
+
+    <path d="M 293 83 H 320" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+          stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+    <path d="M 581 83 H 608" fill="none" stroke="var(--ink-3)" stroke-width="1.5"
+          stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+  </g>
+
+  <!-- ===== 层 2：五大核心原语层 ===== -->
+  <g>
+    <rect x="11" y="137" width="888" height="140" rx="12"
+          fill="var(--surface)" stroke="var(--blue)" stroke-width="2"/>
+    <text x="31" y="172" font-size="22" font-weight="600" fill="var(--ink)">五大核心原语层</text>
+
+    <rect x="29" y="188" width="150" height="68" rx="12"
+          fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="104" y="214" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Integrations</text>
+    <text x="104" y="238" text-anchor="middle" font-size="15" fill="var(--ink-2)" class="num">43 项代理接入</text>
+
+    <rect x="199" y="188" width="150" height="68" rx="12"
+          fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="274" y="214" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Extensions</text>
+    <text x="274" y="238" text-anchor="middle" font-size="15" fill="var(--ink-2)">命令 / 钩子 / 事件</text>
+
+    <rect x="369" y="188" width="150" height="68" rx="12"
+          fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="444" y="214" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Presets</text>
+    <text x="444" y="238" text-anchor="middle" font-size="15" fill="var(--ink-2)">模板 / 命令叠加</text>
+
+    <rect x="539" y="188" width="150" height="68" rx="12"
+          fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="614" y="214" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Workflows</text>
+    <text x="614" y="238" text-anchor="middle" font-size="15" fill="var(--ink-2)">YAML 编排与门禁</text>
+
+    <rect x="709" y="188" width="150" height="68" rx="12"
+          fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="784" y="214" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Workflow Steps</text>
+    <text x="784" y="238" text-anchor="middle" font-size="15" fill="var(--ink-2)">可复用执行步</text>
+
+    <path d="M 179 222 H 198" fill="none" stroke="var(--blue)" stroke-width="1.5"
+          stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+    <path d="M 349 222 H 368" fill="none" stroke="var(--blue)" stroke-width="1.5"
+          stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+    <path d="M 519 222 H 538" fill="none" stroke="var(--blue)" stroke-width="1.5"
+          stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+    <path d="M 689 222 H 708" fill="none" stroke="var(--blue)" stroke-width="1.5"
+          stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-b)"/>
+    <path d="M 899 222 H 912" fill="none" stroke="var(--teal)" stroke-width="1.5"
+          stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-t)"/>
+  </g>
+
+  <!-- ===== 右侧：Bundles 竖条 ===== -->
+  <g>
+    <rect x="913" y="137" width="100" height="348" rx="12"
+          fill="var(--surface-2)" stroke="var(--teal)" stroke-width="2"/>
+    <text x="963" y="300" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)">Bundles</text>
+    <text x="963" y="330" text-anchor="middle" font-size="15" fill="var(--ink-2)">角色一键</text>
+    <text x="963" y="352" text-anchor="middle" font-size="15" fill="var(--ink-2)">打包分发</text>
+  </g>
+
+  <!-- ===== 层 3：分层目录与信任边界 ===== -->
+  <g>
+    <rect x="11" y="291" width="888" height="100" rx="12"
+          fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="31" y="318" font-size="18" font-weight="600" fill="var(--ink)">分层目录与信任边界（Catalogs）</text>
+
+    <rect x="31" y="332" width="420" height="44" rx="8"
+          fill="var(--surface-2)" stroke="var(--blue)" stroke-width="1.5"/>
+    <text x="241" y="360" text-anchor="middle" font-size="18" fill="var(--ink)">可安装白名单源（企业私有 / 官方内置）</text>
+
+    <rect x="463" y="332" width="416" height="44" rx="8"
+          fill="var(--surface-2)" stroke="var(--orange)" stroke-width="1.5"/>
+    <text x="671" y="360" text-anchor="middle" font-size="18" fill="var(--ink)">仅发现源（社区目录，需人工审计）</text>
+  </g>
+
+  <!-- ===== 层 4：项目状态与自省底座 ===== -->
+  <g>
+    <rect x="11" y="405" width="888" height="80" rx="12"
+          fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="31" y="431" font-size="18" font-weight="600" fill="var(--ink)">项目状态与自省底座</text>
+
+    <rect x="31" y="440" width="270" height="32" rx="8"
+          fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="166" y="461" text-anchor="middle" font-size="16" fill="var(--ink)">.specify/ 与 feature.json</text>
+
+    <rect x="317" y="440" width="270" height="32" rx="8"
+          fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="452" y="461" text-anchor="middle" font-size="16" fill="var(--ink)">Artifact 清单栈</text>
+
+    <rect x="603" y="440" width="270" height="32" rx="8"
+          fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="738" y="461" text-anchor="middle" font-size="16" fill="var(--ink)">本地 MCP 服务（specify mcp）</text>
+  </g>
+
+  <!-- ===== 底部说明卡 ===== -->
+  <g>
+    <rect x="11" y="499" width="1002" height="66" rx="12"
+          fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="31" y="525" font-size="15" fill="var(--ink-2)" class="num">2026 年底 Spec Kit 已从早期线性命令集演进为分层可扩展平台：顶层覆盖三大开箱研发流程，中层由五大可组合原语提供定制能力，</text>
+    <text x="31" y="549" font-size="15" fill="var(--ink-2)">右侧通过 Bundle 打包分发，底层由分层 Catalog 与实验性 MCP 提供企业治理与工具自省。</text>
+  </g>
+</svg>
